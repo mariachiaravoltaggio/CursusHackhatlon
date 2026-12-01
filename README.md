@@ -38,7 +38,7 @@ Gli zip li crea `.\pubblica.ps1` (vedi [Creare gli zip](#creare-gli-zip)).
 Le risposte dell'AI usate negli esempi della demo sono state **generate con il
 modello reale** (`qwen3-vl:4b-instruct` su Ollama) e salvate in `Data/risposte-ai/`
 (e in `Data/cache-studi/` per gli studi clinici). Quando la stessa domanda torna,
-l'app mostra per circa 3 secondi l'attesa dell'AI e poi la risposta salvata:
+l'app mostra per circa 1 secondo l'attesa dell'AI e poi la risposta salvata:
 così la demo si vede uguale anche su un computer senza Ollama.
 
 Se Ollama è acceso, le domande nuove (un annuncio scritto a mano, una determina
@@ -141,7 +141,7 @@ Senza configurazione valgono i valori predefiniti. Si cambiano in
   "ModelloTesto": "qwen3-vl:4b-instruct",
   "ModelloImmagini": "qwen3-vl:4b-instruct",
   "Risposte": "registrate",
-  "AttesaSecondi": 3
+  "AttesaSecondi": 1
 }
 ```
 

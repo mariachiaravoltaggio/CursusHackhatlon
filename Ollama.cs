@@ -30,7 +30,7 @@ public class Ollama(HttpClient http, IConfiguration config, IWebHostEnvironment 
     private bool UsaSalvate => Modo != "vere";
     private bool SalvaNuove => Modo is "registra" or "vere";
     /// <summary>Quanto si aspetta prima di dare una risposta già pronta: il tempo di vedere che l'AI sta lavorando.</summary>
-    public TimeSpan AttesaRegistrate => TimeSpan.FromSeconds(double.TryParse(config["Ollama:AttesaSecondi"], out var s) ? s : 3);
+    public TimeSpan AttesaRegistrate => TimeSpan.FromSeconds(double.TryParse(config["Ollama:AttesaSecondi"], out var s) ? s : 1);
     private string Cartella => Directory.CreateDirectory(Path.Combine(ambiente.ContentRootPath, "Data", "risposte-ai")).FullName;
 
     /// <summary>Una risposta del modello vero, salvata. "Domanda" è solo l'inizio del testo, per riconoscerla a occhio.</summary>

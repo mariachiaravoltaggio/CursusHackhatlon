@@ -174,7 +174,7 @@ cambiano aggiungendo la sezione `Ollama` in `appsettings.json`:
 | `Ollama:ModelloTesto` | `qwen3-vl:4b-instruct` | modello per `ChiediJson` |
 | `Ollama:ModelloImmagini` | `qwen3-vl:4b-instruct` | modello per `LeggiImmagine` |
 | `Ollama:Risposte` | registrate | `registrate` non salva le domande nuove; `registra` le salva (per preparare la demo); `vere` chiede sempre al modello e aggiorna le risposte salvate |
-| `Ollama:AttesaSecondi` | `3` | attesa prima di dare una risposta registrata |
+| `Ollama:AttesaSecondi` | `1` | attesa prima di dare una risposta registrata |
 
 ### Gli endpoint
 
@@ -455,7 +455,7 @@ if (registra && UsaSalvate && File.Exists(file))
 ```
 
 1. **Risposta registrata.** Se il file esiste (e `Ollama:Risposte` non è
-   `vere`), si aspetta `AttesaRegistrate` (predefinito 3 secondi, opzione
+   `vere`), si aspetta `AttesaRegistrate` (predefinito 1 secondo, opzione
    `Ollama:AttesaSecondi`) e si restituisce la risposta salvata. L'attesa serve
    a far vedere che l'AI sta lavorando.
 2. **Modello vero.** Altrimenti si chiama Ollama (`stream: false`,

@@ -197,7 +197,7 @@ Concetti:
   "ModelloTesto": "qwen3-vl:4b-instruct",
   "ModelloImmagini": "qwen3-vl:4b-instruct",
   "Risposte": "registrate",
-  "AttesaSecondi": 3
+  "AttesaSecondi": 1
 }
 ```
 
@@ -335,7 +335,7 @@ public class Ollama(HttpClient http, IConfiguration config, IWebHostEnvironment 
 | `ChiediJson<T>(sistema, utente, schemaJson, ct, registra = true)` | risposta JSON conforme a uno schema, deserializzata in `T` |
 | `LeggiImmagine(base64, ct)` | trascrive il testo di un'immagine (usato da Verify) |
 | `ModelloTesto`, `ModelloImmagini` | da `Ollama:ModelloTesto` / `Ollama:ModelloImmagini`, predefinito `qwen3-vl:4b-instruct` |
-| `AttesaRegistrate` | da `Ollama:AttesaSecondi`, predefinito 3 secondi |
+| `AttesaRegistrate` | da `Ollama:AttesaSecondi`, predefinito 1 secondo |
 | `Chiedi(...)` (privato) | la chiamata vera, con le risposte registrate |
 | `Impronta(...)` (privato) | il nome del file della risposta registrata |
 
