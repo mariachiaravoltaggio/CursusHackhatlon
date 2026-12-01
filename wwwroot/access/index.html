@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursus Access</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/cursus.css?v=6">
+  <link rel="stylesheet" href="/shell.css">
+</head>
+<body class="app">
+  <a class="pulsante-presentazione" href="/presentazione/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Presentazione</a>
+  <aside class="lato" aria-label="Accesso e menu">
+    <a class="logo" href="/access/" aria-label="Cursus">
+      <svg viewBox="54 74 51 51" aria-hidden="true"><g fill="#D85A30">
+        <circle cx="96.1" cy="113.5" r="1.8" opacity=".35"/><circle cx="85.4" cy="120.3" r="2.1" opacity=".45"/>
+        <circle cx="72.8" cy="119.7" r="2.4" opacity=".55"/><circle cx="62.8" cy="112.1" r="2.7" opacity=".65"/>
+        <circle cx="59" cy="100" r="3" opacity=".75"/><circle cx="62.8" cy="87.9" r="3.3" opacity=".85"/>
+        <circle cx="72.8" cy="80.3" r="3.6" opacity=".95"/><circle cx="85.4" cy="79.7" r="3.9"/>
+        <rect x="93.6" y="79.5" width="5" height="14" rx="1.2"/><rect x="89.1" y="84" width="14" height="5" rx="1.2"/>
+      </g></svg>urs<b>us</b>
+    </a>
+
+    <div>
+      <span class="etichetta">Area</span>
+      <div class="ruoli" role="group" aria-label="Scegli l'area">
+        <button type="button" id="ruolo-paziente" aria-pressed="true">Paziente e medico</button>
+        <button type="button" id="ruolo-regione" aria-pressed="false">Regione</button>
+      </div>
+    </div>
+
+    <!-- Accesso: lato paziente e medico -->
+    <div id="accessoPaziente">
+      <label class="etichetta" for="paziente">Entra con la tua cartella</label>
+      <select id="paziente"><option value="">Senza accesso</option></select>
+      <div class="chi" id="cartella" style="margin-top: 8px" hidden>
+        <strong id="titoloCartella"></strong><span id="sottoCartella"></span>
+        <details><summary>Apri la cartella (inventata)</summary><ul id="righeCartella"></ul></details>
+      </div>
+    </div>
+
+    <!-- Accesso: lato Regione -->
+    <div id="accessoRegione" hidden>
+      <label class="etichetta" for="regioneRiuso">Entra come Regione</label>
+      <select id="regioneRiuso"></select>
+      <div class="chi" style="margin-top: 8px"><strong id="nomeEnte"></strong><span id="statoEnte"></span><br><span id="curaEnte"></span></div>
+    </div>
+
+    <div class="menu" role="tablist" aria-label="Sezioni per paziente e medico" id="menuPaziente">
+      <button role="tab" id="i-dove" aria-controls="s-dove" aria-selected="true"><span class="num">1</span>Dov'è la mia cura</button>
+      <button role="tab" id="i-intanto" aria-controls="s-intanto" aria-selected="false"><span class="num">2</span>Cosa posso fare intanto</button>
+      <a href="/index.html"><span class="num">3</span>Compro online: è sicuro?</a>
+    </div>
+    <div class="menu" role="tablist" aria-label="Sezioni per la Regione" id="menuRegione" hidden>
+      <button role="tab" id="i-percorsi" aria-controls="s-percorsi" aria-selected="true"><span class="num">1</span>Cure in percorso</button>
+      <button role="tab" id="i-panoramica" aria-controls="s-panoramica" aria-selected="false"><span class="num">2</span>La mia Regione</button>
+      <button role="tab" id="i-pacchetto" aria-controls="s-pacchetto" aria-selected="false"><span class="num">3</span>Pacchetto del giorno zero</button>
+    </div>
+
+    <p class="piede">Accessi dimostrativi con dati inventati. Nel prodotto: SPID o CIE e Fascicolo sanitario per i cittadini, credenziali dell'ente per le Regioni.
+      L'AI gira su questo computer.</p>
+  </aside>
+
+  <main class="contenuto">
+
+    <!-- ============ PAZIENTE E MEDICO · 1 · DOV'È LA MIA CURA ============ -->
+    <section role="tabpanel" id="s-dove" aria-labelledby="i-dove">
+      <header class="testa-pagina">
+        <p class="occhiello">Paziente e medico · un caso reale, solo atti pubblici</p>
+        <h1>Dov'è la mia cura</h1>
+        <p class="acosa"><b>A cosa serve</b>Oggi nessun paziente sa quali nuove cure stanno arrivando per la sua malattia, né a che punto sono.
+          Qui il percorso è pubblico: quali cure sono in arrivo, a quale tappa, e per quelle già rimborsate cosa ha fatto la tua Regione.</p>
+      </header>
+      <div class="colonne">
+        <div>
+          <div class="scheda">
+            <h2 class="titolo-scheda" id="titoloCure">Le nuove cure in percorso</h2>
+            <div class="elenco-percorsi" id="curePaziente" role="listbox" aria-label="Nuove cure in percorso"></div>
+            <p class="nota">Casi reali, ricostruiti da atti pubblici di EMA, AIFA e Gazzetta Ufficiale (situazione al 30 novembre 2026).</p>
+          </div>
+          <div id="soloReale">
+          <div class="scheda">
+            <label for="regione">La tua Regione</label>
+            <select id="regione"><option value="">Seleziona…</option></select>
+            <div id="rispostaRegione" aria-live="polite"></div>
+          </div>
+          <div class="scheda" id="pubblicato" hidden>
+            <p class="occhiello" id="chiPubblica"></p>
+            <h2 class="titolo-scheda" id="titoloPubblicato"></h2>
+            <p class="semplice" id="testoPubblicato"></p>
+            <h3 style="margin-top: 16px">Cosa preparare, insieme al medico</h3>
+            <ul class="passi" id="passiPubblicati"></ul>
+            <p class="consiglio">Questa scheda spiega le regole, non dice se la cura fa per te: lo decide il medico.</p>
+          </div>
+          <div class="scheda">
+            <h2 class="titolo-scheda">Dopo la Gazzetta: com'è andata, e come andrebbe con Cursus</h2>
+            <p class="perchi" style="margin: 0">Giorni tra la Gazzetta e il primo atto di ogni Regione. Ogni nome porta all'atto originale.</p>
+            <div class="numeri" id="numeriConfronto"></div>
+            <div class="legenda"><span><i class="q reale"></i>Com'è andata (dato reale)</span><span><i class="q cursus"></i>Con Cursus (stima)</span></div>
+            <div class="barre" id="barre"></div>
+            <p class="acosa" style="margin-top: 18px" id="comeLeggere"></p>
+            <p class="nota" id="notaRegioni"></p>
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="scheda" id="cartaCura" style="margin-top: 0" aria-live="polite" hidden>
+            <p class="occhiello" id="occhielloCura">Caso reale</p>
+            <h2 class="titolo-scheda" id="titoloCura"></h2>
+            <p class="perchi" id="indicazioneCura"></p>
+            <div class="risposta calma" id="statoCura" style="margin: 0 0 18px"></div>
+            <h3>Il percorso, tappa per tappa</h3>
+            <ol class="linea" id="lineaCura"></ol>
+            <button class="primario" type="button" id="vaiIntanto">Cosa posso fare intanto</button>
+          </div>
+          <div class="scheda" id="cartaReale" style="margin-top: 0">
+            <p class="occhiello">Caso reale · atti pubblici</p>
+            <h2 class="titolo-scheda" id="titoloCaso">Il percorso, tappa per tappa</h2>
+            <p class="perchi" id="notaCaso"></p>
+            <ol class="linea" id="linea"></ol>
+            <p class="nota">In questa demo il percorso è stato ricostruito a mano da Gazzetta Ufficiale e bollettini regionali.
+              Nel prodotto l'AI legge quegli atti ogni giorno e aggiorna il percorso da sola, per ogni farmaco.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAZIENTE E MEDICO · 2 · COSA POSSO FARE INTANTO ============ -->
+    <section role="tabpanel" id="s-intanto" aria-labelledby="i-intanto" hidden>
+      <header class="testa-pagina">
+        <p class="occhiello">Paziente e medico · dati reali dal registro pubblico degli studi clinici</p>
+        <h1>Cosa posso fare intanto</h1>
+        <p class="acosa"><b>A cosa serve</b>Mentre una cura aspetta il rimborso, in Italia ci sono studi clinici aperti che la offrono già, in centri autorizzati
+          e sotto controllo medico. Le schede sono in inglese e scritte per i ricercatori: qui sono elencate per malattia, spiegate in parole semplici
+          e, se entri con la tua cartella, confrontate con i tuoi dati.</p>
+      </header>
+      <div class="colonne larga-sinistra">
+        <div>
+          <form class="scheda" id="moduloStudi">
+            <label for="malattia">Di quale malattia vuoi sapere?</label>
+            <div class="riga-campi">
+              <select id="malattia"></select>
+              <button class="primario" type="submit" id="cercaStudi">Cerca gli studi aperti</button>
+            </div>
+            <p class="nota">Al registro viene inviato solo il nome della malattia. Nessun dato personale.</p>
+          </form>
+          <div class="scheda attesa" id="attesaStudi" role="status" hidden>Consulto il registro pubblico…</div>
+          <div id="risultatoStudi" aria-live="polite" hidden>
+            <div class="risposta"><span class="grande" id="quantiStudi"></span><p id="fraseStudi"></p></div>
+            <div class="scheda">
+              <div class="filtro-attivo" id="filtroRegione" hidden><span id="nomeFiltro"></span><button type="button" id="togliFiltro">Tutta Italia</button></div>
+              <label for="citta">Cerca la tua città</label>
+              <input type="search" id="citta" placeholder="Per esempio: Roma, Milano, Palermo">
+              <p class="riepilogo-profilo" id="riepilogoProfilo" hidden></p>
+              <div id="elencoStudi"></div>
+              <p class="nota" id="fonteStudi"></p>
+            </div>
+          </div>
+        </div>
+        <aside class="fisso">
+          <div class="scheda cartina" id="pannelloCartina" aria-labelledby="t-cartina" hidden>
+            <h2 class="titolo-scheda" id="t-cartina">Studi aperti per Regione</h2>
+            <p class="perchi" style="margin: 0 0 8px">Tocca una Regione per vedere solo i suoi studi.</p>
+            <svg id="cartina" role="group" aria-label="Cartina d'Italia con il numero di studi aperti per Regione"></svg>
+            <div class="scala" id="scala"></div>
+            <p class="nota" id="fonteCartina"></p>
+          </div>
+          <div class="vuoto"><strong>La cartina degli studi</strong>Scegli una malattia e cerca: qui compare l'Italia con il numero di studi aperti in ogni Regione.</div>
+          <div class="scheda">
+            <h2 class="titolo-scheda">Le altre vie legali, da chiedere al medico</h2>
+            <p class="perchi">Non le chiede il paziente: le attiva il medico o il centro che lo segue.</p>
+            <ul class="passi" style="font-size: 16px">
+              <li><strong>Uso compassionevole.</strong> Per malattie gravi senza alternative: l'azienda fornisce gratis un farmaco non ancora in commercio, su richiesta del medico e con il parere del comitato etico.</li>
+              <li><strong>Legge 648 del 1996.</strong> Un elenco tenuto da AIFA di farmaci pagati dal Servizio sanitario anche per usi non ancora autorizzati, quando non esiste un'alternativa valida.</li>
+              <li><strong>Fondo AIFA 5%.</strong> Per malattie rare o gravi: il centro chiede ad AIFA l'accesso a un farmaco per un singolo paziente.</li>
+            </ul>
+            <p class="consiglio">Cursus non dice se puoi partecipare a uno studio o se una cura fa per te: lo valuta il medico.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ REGIONE · 1 · CURE IN PERCORSO ============ -->
+    <section role="tabpanel" id="s-percorsi" aria-labelledby="i-percorsi" hidden>
+      <header class="testa-pagina">
+        <p class="occhiello">Regione · parti prima</p>
+        <h1>Le cure in percorso</h1>
+        <p class="acosa"><b>A cosa serve</b>Ogni cura che ha iniziato il percorso verso il rimborso è qui, con la tappa a cui è arrivata.
+          La Regione vede in anticipo cosa sta per arrivare in Gazzetta e sa quando è il momento di muoversi, invece di scoprirlo il giorno della pubblicazione.</p>
+      </header>
+      <div class="colonne larga-destra">
+        <div>
+          <div class="scheda">
+            <h2 class="titolo-scheda">Tutte le cure</h2>
+            <div class="elenco-percorsi" id="elencoPercorsi" role="listbox" aria-label="Cure in percorso"></div>
+            <p class="nota">Tutti casi reali, ricostruiti da atti pubblici di EMA, AIFA e Gazzetta Ufficiale (situazione al 30 novembre 2026).
+              Dal 2025 le determine di rimborso non escono più per esteso in Gazzetta: vi compare un avviso, e il rimborso vale dal giorno dopo.
+              Nel prodotto l'elenco si aggiorna da solo.</p>
+          </div>
+        </div>
+        <div>
+          <div class="scheda" id="dettaglioPercorso" aria-live="polite">
+            <p class="occhiello" id="tipoPercorso"></p>
+            <h2 class="titolo-scheda" id="titoloPercorso"></h2>
+            <p class="perchi" id="indicazionePercorso"></p>
+            <div class="risposta" id="azionePercorso" style="margin: 0 0 18px"></div>
+            <h3>Il percorso, tappa per tappa</h3>
+            <ol class="linea" id="lineaPercorso"></ol>
+            <div id="azioniPercorso"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGIONE · 2 · LA MIA REGIONE ============ -->
+    <section role="tabpanel" id="s-panoramica" aria-labelledby="i-panoramica" hidden>
+      <header class="testa-pagina">
+        <p class="occhiello">Regione · parti prima</p>
+        <h1 id="titoloPanoramica">La mia Regione, rispetto alle altre</h1>
+        <p class="acosa"><b>A cosa serve</b>Oggi tutti aspettano la Gazzetta Ufficiale per cominciare, ma la decisione di AIFA è presa settimane prima.
+          Cursus si attiva quel giorno e arriva alla Gazzetta con le carte pronte: per la Regione il lavoro comincia dal giorno zero, non dopo.</p>
+        <p class="cura-scelta" data-cura-scelta></p>
+      </header>
+      <div class="colonne" id="colonnePanoramica">
+        <div>
+          <!-- Cura senza atti regionali da confrontare (prima della Gazzetta, o appena pubblicata): conta essere pronti. -->
+          <div id="sinistraPrima" hidden>
+            <div class="scheda" style="margin-top: 0">
+              <h2 class="titolo-scheda" id="titoloFinestra">Quanto manca all'avviso in Gazzetta</h2>
+              <div class="numeri" id="numeriFinestra"></div>
+              <p class="nota" id="notaFinestra">La finestra è una stima: negli ultimi sei casi osservati l'avviso in Gazzetta è arrivato da 21 a 56 giorni dopo il via libera di AIFA.</p>
+            </div>
+            <div class="scheda">
+              <h2 class="titolo-scheda" id="titoloPronta">Cosa è pronto e cosa resta da fare</h2>
+              <p class="perchi" id="spiegaPronta"></p>
+              <ul class="requisiti" id="statoPreparativi"></ul>
+              <div id="azioniPreparativi"></div>
+            </div>
+          </div>
+          <div id="sinistraAtti">
+          <div class="scheda" style="margin-top: 0">
+            <h2 class="titolo-scheda">Quanto si può anticipare</h2>
+            <div class="numeri" id="numeriPrima"></div>
+            <p class="nota">Dato del caso reale (tirzepatide, diabete di tipo 2): tra la delibera del consiglio di amministrazione AIFA e la pubblicazione in Gazzetta.</p>
+          </div>
+          <div class="scheda">
+            <h2 class="titolo-scheda" id="titoloMiaRegione">La mia Regione su questo farmaco</h2>
+            <div id="miaRegione" aria-live="polite"></div>
+          </div>
+          </div>
+          <p class="consiglio">Commissioni, prezzo e firma restano alle persone. Cursus non accorcia i tempi dell'azienda né la trattativa sul prezzo:
+            toglie i giorni persi ad aspettare un documento che si poteva avere pronto.</p>
+        </div>
+        <!-- Il confronto c'è solo se qualche Regione ha già un atto su questa cura. -->
+        <div id="destraConfronto">
+          <div class="scheda">
+            <p class="occhiello">tirzepatide · atti pubblici</p>
+            <h2 class="titolo-scheda">Tutte le Regioni: com'è andata, e come andrebbe con Cursus</h2>
+            <div class="numeri" id="numeriRiuso"></div>
+            <div class="legenda"><span><i class="q reale"></i>Com'è andata (dato reale)</span><span><i class="q cursus"></i>Con Cursus (stima)</span></div>
+            <div class="barre" id="barreRegione"></div>
+            <p class="nota">Stima: il traguardo è il tempo reale della Regione più veloce. Commissioni e gare mantengono i loro tempi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGIONE · 3 · PACCHETTO DEL GIORNO ZERO (con la nota) ============ -->
+    <section role="tabpanel" id="s-pacchetto" aria-labelledby="i-pacchetto" hidden>
+      <header class="testa-pagina">
+        <p class="occhiello">Regione · le carte pronte</p>
+        <h1>Il pacchetto del giorno zero</h1>
+        <p class="acosa"><b>A cosa serve</b>Tutto ciò che serve alla Regione per questa cura, già preparato e in ordine:
+          si controllano i dati, si porta la scheda alla commissione del prontuario, si firma la nota per medici, farmacie e aziende sanitarie,
+          e infine si spiega tutto ai pazienti. Se il rimborso è approvato ma non ancora pubblicato, le carte nascono dall'esito di AIFA
+          e si completano alla pubblicazione; se la determina è già in Gazzetta, l'AI la legge.</p>
+        <p class="cura-scelta" data-cura-scelta></p>
+      </header>
+      <div class="colonne larga-destra">
+        <!-- Sinistra: cosa deve fare la Regione, raggruppato per tappa -->
+        <div>
+          <div class="scheda" style="margin-top: 0">
+            <h2 class="titolo-scheda">Cosa deve fare la Regione</h2>
+            <p class="perchi" id="progressoAzioni" aria-live="polite">I passi compaiono appena le carte sono pronte.</p>
+            <div id="azioniRegione"></div>
+            <p class="nota">Le spunte restano salvate su questo computer, per questa Regione e questa cura.</p>
+          </div>
+        </div>
+
+        <!-- Destra: le tappe dell'iter, una alla volta -->
+        <div>
+          <div class="scheda attesa con-ai" id="attesa" role="status" style="margin-top: 0" hidden><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg><span id="testoAttesaPacchetto"></span></div>
+          <div class="scheda" id="risultato" aria-live="polite" style="margin-top: 0" hidden>
+            <h2 class="titolo-scheda" id="nomeFarmaco"></h2>
+            <div class="linguette tappe" role="tablist" aria-label="Le tappe della Regione" id="destinatari">
+              <button role="tab" id="l-dati" aria-controls="p-dati" aria-selected="true"><span class="num">1</span>Controlla i dati</button>
+              <button role="tab" id="l-scheda" aria-controls="p-scheda" aria-selected="false"><span class="num">2</span>Scheda per il prontuario</button>
+              <button role="tab" id="l-nota" aria-controls="p-nota" aria-selected="false"><span class="num">3</span>Nota della Regione</button>
+              <button role="tab" id="l-pazienti" aria-controls="p-pazienti" aria-selected="false"><span class="num">4</span>Spiegazione per i pazienti</button>
+            </div>
+
+            <!-- 1 · Fonte e dati estratti -->
+            <div role="tabpanel" id="p-dati" aria-labelledby="l-dati" style="margin-top: 20px">
+              <h3>I dati del farmaco</h3>
+              <p class="acosa"><b>A cosa serve</b>Tutte le carte nascono da questi dati. Confrontali con la fonte:
+                se qui c'è un errore, va corretto prima di usare il resto.</p>
+              <div class="risposta calma" id="bloccoConfermare" style="margin: 0 0 16px" hidden>
+                <strong>Da confermare alla pubblicazione della determina</strong>
+                <ul class="decidere" id="daConfermare"></ul>
+              </div>
+              <dl id="dati"></dl>
+
+              <div id="bloccoGazzetta" hidden>
+                <h3 id="titoloGazzetta">L'avviso in Gazzetta Ufficiale</h3>
+                <div id="statoGazzetta" aria-live="polite"></div>
+                <button class="secondario" type="button" id="controllaGazzetta">Controlla adesso</button>
+                <p class="nota" id="notaGazzetta">Cursus legge i numeri della Gazzetta Ufficiale degli ultimi 30 giorni e cerca il nome commerciale del farmaco
+                  negli avvisi AIFA. L'avviso dice che la determina è uscita e da quando vale il rimborso; la determina si allega qui sotto.</p>
+              </div>
+              <div id="pacchettoAnticipato" hidden>
+                <h3>La fonte: l'esito di AIFA</h3>
+                <p id="testoEsito" style="margin-top: 0"></p>
+                <p><a id="linkEsito" target="_blank" rel="noopener">Apri l'esito di AIFA</a></p>
+                <p class="nota">Ciò che l'esito non dice resta segnato come «da confermare» e si completa alla pubblicazione della determina.</p>
+              </div>
+              <div id="modulo">
+                <h3 id="titoloFonte">La fonte: la determina in Gazzetta</h3>
+                <p class="perchi">L'AI legge questo testo e ne ricava i dati qui sopra. Il testo è quello ufficiale: qui si può solo leggere.</p>
+                <label for="testo">Testo della determina</label>
+                <textarea id="testo" readonly style="min-height: 260px; font-size: 15px; background: var(--sabbia)"></textarea>
+                <p class="nota" id="notaFonte"></p>
+              </div>
+              <h3>Allegare la determina a mano</h3>
+              <p class="perchi" id="spiegaAllega"></p>
+              <label class="carica con-ai"><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>Allega la determina (PDF o testo)
+                <input type="file" id="allegato" accept=".pdf,.txt,application/pdf,text/plain">
+              </label>
+              <p class="nota" id="statoAllegato" aria-live="polite"></p>
+            </div>
+
+            <!-- 2 · Scheda per la commissione del prontuario -->
+            <div role="tabpanel" id="p-scheda" aria-labelledby="l-scheda" style="margin-top: 20px" hidden>
+              <h3>Bozza della scheda per il prontuario</h3>
+              <p class="acosa"><b>A cosa serve</b>Il prontuario regionale è l'elenco dei farmaci che ospedali e ASL di quella Regione possono usare.
+                Per aggiungerne uno, una commissione si riunisce e decide su una scheda che riassume il farmaco. Oggi quella scheda la scrive
+                a mano un funzionario. Questa è la scheda già compilata, da verificare e firmare.</p>
+              <pre id="bozza"></pre>
+              <button class="secondario" type="button">Scarica bozza</button>
+            </div>
+
+            <!-- 3 · Nota della Regione -->
+            <div role="tabpanel" id="p-nota" aria-labelledby="l-nota" style="margin-top: 20px" hidden>
+              <h3>La nota della Regione</h3>
+              <p class="acosa"><b>A cosa serve</b>Con la nota la Regione dice ad aziende sanitarie, medici e farmacie chi può prescrivere,
+                come arriva il farmaco al paziente e quale piano terapeutico usare. Ha sempre la stessa struttura: i dati del farmaco arrivano
+                dalla fonte, quelli dell'ente dall'anagrafica della Regione, che si scrive una volta e vale per sempre.
+                Restano tra parentesi quadre solo le decisioni vere.</p>
+              <form id="moduloRiuso">
+                <h3>Anagrafica della Regione</h3>
+                <p class="perchi" id="origineAnagrafica" style="margin: 0 0 12px"></p>
+                <div class="campi">
+                  <label>Direzione e ufficio<input type="text" data-campo="ufficio"></label>
+                  <label>Aziende sanitarie destinatarie<input type="text" data-campo="destinatari"></label>
+                  <label>Associazioni delle farmacie<input type="text" data-campo="farmacie"></label>
+                  <label>Centrale acquisti<input type="text" data-campo="acquisti"></label>
+                  <label>Sistema di prescrizione<input type="text" data-campo="sistema"></label>
+                  <label>Firma<input type="text" data-campo="firma"></label>
+                </div>
+
+                <fieldset class="gruppo">
+                  <legend>Punto di partenza</legend>
+                  <label class="scelta"><input type="radio" name="origine" value="schema" checked>
+                    <span><strong>Da zero, dallo schema standard</strong><span id="spiegaSchema">Nessuna Regione si è ancora mossa: i dati del farmaco vengono letti dalla determina.</span></span></label>
+                  <label class="scelta" id="sceltaAtto"><input type="radio" name="origine" value="atto">
+                    <span><strong>Dall'atto della Regione più veloce</strong>La nota della Lombardia, uscita 3 giorni dopo la Gazzetta: i dati del farmaco restano identici.</span></label>
+                </fieldset>
+                <button class="primario con-ai" type="submit" id="adatta"><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>Prepara la bozza della nota</button>
+              </form>
+              <div class="attesa" id="attesaRiuso" role="status" hidden>Preparo la bozza…</div>
+
+              <div id="risultatoRiuso" hidden>
+                <h3 id="titoloRiuso"></h3>
+                <div class="numeri" id="numeriBozza"></div>
+                <pre id="attoAdattato"></pre>
+                <button class="secondario" type="button">Scarica bozza</button>
+                <h3 style="margin-top:20px">Cosa resta da decidere alla Regione</h3>
+                <ul class="decidere" id="daDecidere"></ul>
+                <div id="bloccoAttesa" hidden>
+                  <h3 style="margin-top:20px">Si completa da solo alla pubblicazione</h3>
+                  <ul class="decidere" id="inAttesa"></ul>
+                </div>
+                <p class="nota" id="fonteRiuso"></p>
+              </div>
+
+              <h3 style="margin-top:24px">Lo schema, uguale per ogni nota</h3>
+              <div class="gettoni" id="schemaStandard"></div>
+              <p class="nota">La Lombardia ha scritto la sua nota tre giorni dopo la Gazzetta. Scritta a mano e in fretta, conteneva il nome di un altro
+                farmaco e il numero di determina sbagliato: è stata rettificata lo stesso giorno
+                (<a href="https://ricnormativasan.servizirl.it/port/api/GetNormativaFile?fileName=20101_Indicazioni+per+MOUNJARO.pdf" target="_blank" rel="noopener">atto originale</a>).</p>
+            </div>
+
+            <!-- 4 · Spiegazione per i pazienti -->
+            <div role="tabpanel" id="p-pazienti" aria-labelledby="l-pazienti" style="margin-top: 20px" hidden>
+              <h3>La spiegazione da pubblicare <span class="etichetta-ai" id="fonte"></span></h3>
+              <p class="acosa"><b>A cosa serve</b>La determina è scritta per gli uffici. Questo testo dice le stesse cose a chi non è del mestiere.
+                Pubblicarlo è un compito della Regione: rileggilo, correggilo se serve e pubblicalo. I pazienti lo trovano nella loro area,
+                insieme all'elenco di ciò che devono preparare con il medico.</p>
+              <label for="semplice">Testo per i pazienti (modificabile)</label>
+              <textarea id="semplice" style="min-height: 200px; font: 400 19px/1.5 var(--serif)"></textarea>
+              <button class="primario" type="button" id="pubblica">Pubblica nell'area pazienti</button>
+              <p class="nota" id="statoPubblicazione" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="vuoto"><strong>Le carte pronte</strong>Si preparano da sole appena apri la sezione: qui compaiono le quattro tappe della Regione, dai dati alla spiegazione per i pazienti.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="nota">Il caso reale usa solo atti pubblici, con il principio attivo al posto del nome commerciale. Gli studi clinici vengono dal
+      registro pubblico ClinicalTrials.gov. Le cartelle dei pazienti e le anagrafiche di Lazio e Basilicata sono inventate.</footer>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const crea = (tag, classe, testo) => {
+      const e = document.createElement(tag);
+      if (classe) e.className = classe;
+      if (testo !== undefined) e.textContent = testo;
+      return e;
+    };
+    const collegamento = (testo, url) => {
+      const a = crea('a', '', testo);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      return a;
+    };
+    const numero = (valore, etichetta) => { const div = crea('div'); div.append(crea('b', '', valore), etichetta); return div; };
+    const conElisione = (prep, iso) => {
+      const giorno = new Date(iso + 'T00:00:00').getDate();
+      return (giorno === 8 || giorno === 11 ? prep + "l'" : prep + ' ') + dataIt(iso);
+    };
+    const dataIt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    const giorniTra = (da, a) => Math.round((new Date(a + 'T00:00:00') - new Date(da + 'T00:00:00')) / 86400000);
+    const REGIONI = ['Abruzzo', 'Basilicata', 'Calabria', 'Campania', 'Emilia-Romagna', 'Friuli-Venezia Giulia', 'Lazio', 'Liguria', 'Lombardia',
+      'Marche', 'Molise', 'Piemonte', 'Puglia', 'Sardegna', 'Sicilia', 'Toscana', 'Umbria', "Valle d'Aosta", 'Veneto',
+      'Provincia autonoma di Bolzano', 'Provincia autonoma di Trento'];
+
+    async function chiama(url, opzioni) {
+      const risposta = await fetch(url, opzioni);
+      const dati = await risposta.json().catch(() => ({}));
+      if (!risposta.ok) throw new Error(dati.errore ?? 'Qualcosa non ha funzionato. Riprova tra poco.');
+      return dati;
+    }
+    const invia = (url, corpo) => chiama(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo ?? {}) });
+
+    // ---------- Linguette e menu ----------
+    function scegli(linguetta) {
+      const gruppo = [...linguetta.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+      for (const l of gruppo) {
+        const attiva = l === linguetta;
+        l.setAttribute('aria-selected', attiva);
+        l.tabIndex = attiva ? 0 : -1;
+        $(l.getAttribute('aria-controls')).hidden = !attiva;
+      }
+      // Aprendo il pacchetto, le carte si preparano da sole.
+      if (linguetta.id === 'i-pacchetto') preparaPacchetto();
+      if (linguetta.closest('#destinatari')) evidenziaTappa();
+    }
+    document.querySelectorAll('[role="tablist"]').forEach(lista => {
+      const gruppo = [...lista.querySelectorAll('[role="tab"]')];
+      const verticale = lista.classList.contains('menu');
+      gruppo.forEach((l, i) => {
+        l.addEventListener('click', () => { scegli(l); if (verticale) window.scrollTo({ top: 0 }); });
+        l.addEventListener('keydown', e => {
+          const avanti = verticale ? 'ArrowDown' : 'ArrowRight', indietro = verticale ? 'ArrowUp' : 'ArrowLeft';
+          const passo = e.key === avanti ? 1 : e.key === indietro ? -1 : 0;
+          if (!passo) return;
+          e.preventDefault();
+          const prossima = gruppo[(i + passo + gruppo.length) % gruppo.length];
+          scegli(prossima); prossima.focus();
+        });
+      });
+    });
+
+    // ---------- Due aree, due accessi ----------
+    const AREE = {
+      paziente: { menu: 'menuPaziente', accesso: 'accessoPaziente' },
+      regione: { menu: 'menuRegione', accesso: 'accessoRegione' }
+    };
+    function impostaArea(area, linguetta) {
+      for (const [nome, a] of Object.entries(AREE)) {
+        const attiva = nome === area;
+        $('ruolo-' + nome).setAttribute('aria-pressed', attiva);
+        $(a.menu).hidden = !attiva;
+        $(a.accesso).hidden = !attiva;
+        if (!attiva) for (const l of $(a.menu).querySelectorAll('[role="tab"]')) $(l.getAttribute('aria-controls')).hidden = true;
+      }
+      scegli(linguetta ?? $(AREE[area].menu).querySelector('[role="tab"][aria-selected="true"]') ?? $(AREE[area].menu).querySelector('[role="tab"]'));
+      try { sessionStorage.setItem('cursus-area', area); } catch { /* archivio del browser non disponibile */ }
+      window.scrollTo({ top: 0 });
+    }
+    // Cambiando area si riparte sempre dalla prima sezione.
+    $('ruolo-paziente').addEventListener('click', () => impostaArea('paziente', $('i-dove')));
+    $('ruolo-regione').addEventListener('click', () => impostaArea('regione', $('i-percorsi')));
+
+    // ---------- Il caso reale: percorso, confronto, la mia Regione ----------
+    let caso = null, percorsi = [];
+    for (const r of REGIONI) { $('regione').append(new Option(r, r)); $('regioneRiuso').append(new Option(r, r)); }
+    $('regioneRiuso').value = 'Lazio';
+
+    const casoPronto = chiama('/api/access/caso-reale').then(c => {
+      caso = c;
+      $('titoloCaso').textContent = c.titolo;
+      $('notaCaso').textContent = c.nota ?? '';
+      $('notaRegioni').textContent = c.notaRegioni ?? '';
+
+      for (const t of c.tappe) {
+        const li = crea('li', t.access ? 'access' : t.fase === 'Gazzetta Ufficiale' ? 'gazzetta' : '');
+        li.append(crea('span', 'punto'));
+        if (t.giorniDallaPrecedente != null) {
+          const attesa = crea('div', 'attesa-giorni' + (t.giorniDallaPrecedente > 180 ? ' lunga' : ''));
+          attesa.append(crea('b', '', t.giorniDallaPrecedente + ' giorni'), ' dopo');
+          li.append(attesa);
+        }
+        const tappa = crea('div', 'tappa');
+        tappa.append(crea('div', 'quando', dataIt(t.data)));
+        const cosa = crea('div', 'cosa', t.evento);
+        if (t.fase) cosa.append(crea('span', 'fase', t.fase));
+        const fonte = collegamento('Fonte: ' + t.fonte, t.url);
+        fonte.style.fontSize = '14px';
+        tappa.append(cosa, fonte);
+        if (t.access) {
+          const anticipo = giorniTra(t.data, c.gazzetta);
+          const qui = crea('p', 'qui');
+          qui.append(crea('b', '', 'Qui parte Cursus. '), `La decisione è presa e mancano ${anticipo} giorni alla Gazzetta: in quei giorni si preparano le carte, così le Regioni cominciano dal giorno zero.`);
+          tappa.append(qui);
+          $('numeriPrima').append(numero(anticipo, 'giorni di anticipo: la decisione era già presa, nessuno si è mosso'),
+                                  numero(0, 'giorni di attesa per avere le carte, il giorno della Gazzetta'));
+        }
+        li.append(tappa);
+        $('linea').append(li);
+      }
+
+      // Un atto per Regione: il primo. Il traguardo "con Cursus" è il tempo reale della Regione più veloce.
+      const primi = Object.values(c.regioni.reduce((m, r) => {
+        if (!m[r.regione] || r.giorniDallaGazzetta < m[r.regione].giorniDallaGazzetta) m[r.regione] = r;
+        return m;
+      }, {})).sort((a, b) => a.giorniDallaGazzetta - b.giorniDallaGazzetta);
+      const massimo = Math.max(...primi.map(r => r.giorniDallaGazzetta));
+      const minimo = primi[0].giorniDallaGazzetta;
+      caso.primi = primi; caso.piuVeloce = primi[0];
+
+      for (const contenitore of [$('barre'), $('barreRegione')]) {
+        for (const r of primi) {
+          const recupero = r.giorniDallaGazzetta - minimo;
+          const riga = crea('div', 'riga');
+          riga.title = `${r.regione}: ${r.atto} · ${dataIt(r.data)} · reale ${r.giorniDallaGazzetta} giorni, con Cursus ${minimo} (stima)`;
+          const nome = crea('div', 'nome');
+          nome.append(collegamento(r.regione, r.url), crea('small', '', r.atto));
+          const pista = crea('div', 'pista doppia');
+          const reale = crea('div', 'barra-dati reale'), stima = crea('div', 'barra-dati cursus');
+          reale.style.width = (r.giorniDallaGazzetta / massimo * 100) + '%';
+          stima.style.width = (minimo / massimo * 100) + '%';
+          pista.append(reale, stima);
+          const valore = crea('div', 'valore', `${r.giorniDallaGazzetta} → ${minimo}`);
+          valore.append(crea('small', '', ' giorni'), crea('small', 'recupero', recupero > 0 ? `−${recupero} recuperabili` : 'il riferimento'));
+          riga.append(nome, pista, valore);
+          contenitore.append(riga);
+        }
+      }
+      const media = Math.round(primi.reduce((s, r) => s + r.giorniDallaGazzetta, 0) / primi.length);
+      for (const scatola of [$('numeriConfronto'), $('numeriRiuso')])
+        scatola.append(numero(media, "giorni in media: com'è andata"), numero(minimo, 'giorni: il traguardo con Cursus'),
+                       numero(media - minimo, 'giorni recuperabili in media per Regione'));
+      $('comeLeggere').append(crea('b', '', 'Come leggere la stima'),
+        `${primi[0].regione} ha emesso il suo atto ${minimo} giorni dopo la Gazzetta: è un dato reale, e dimostra che si può. ` +
+        `Con Cursus ogni Regione ha la stessa bozza pronta il giorno della Gazzetta, quindi quel traguardo diventa alla portata di tutte. ` +
+        `È una stima, non una misura: commissioni e gare mantengono i loro tempi, e il pilota serve a misurare quanto si recupera davvero.`);
+    }).catch(() => {});
+
+    // La risposta per una Regione: vale sia per il paziente sia per l'ente.
+    function rispostaPer(regione, perEnte) {
+      const primo = caso.primi.find(r => r.regione === regione);
+      const veloce = caso.piuVeloce;
+      if (!primo) {
+        const div = crea('div', 'risposta vuota');
+        div.append(crea('p', '', perEnte
+          ? `Per ${regione} non risulta un atto pubblico con una data su questo farmaco, che è rimborsato dal 23 febbraio 2025. Non serve ripartire da zero: la nota si ricava da quella della Regione più veloce. Vai a «Nota della Regione».`
+          : `Per ${regione} non abbiamo trovato un atto pubblico con una data. Non significa che il farmaco non sia disponibile: significa che oggi un cittadino non ha modo di saperlo. Chiedi al tuo farmacista o alla tua azienda sanitaria. ` +
+            `La visita specialistica si può fare anche in un'altra Regione; per avere il farmaco rimborsato valgono di norma le regole della propria.`));
+        return div;
+      }
+      const div = crea('div', 'risposta');
+      div.append(crea('span', 'grande', primo.giorniDallaGazzetta + ' giorni'));
+      const p = crea('p');
+      p.append(`In ${regione} il primo atto è arrivato ${primo.giorniDallaGazzetta} giorni dopo la Gazzetta, il ${dataIt(primo.data)}: `, collegamento(primo.atto, primo.url), '. ');
+      p.append(primo.giorniDallaGazzetta === veloce.giorniDallaGazzetta
+        ? 'È la Regione più veloce tra quelle trovate: il suo tempo è il traguardo per le altre.'
+        : `Con Cursus il traguardo è ${veloce.giorniDallaGazzetta} giorni, come ${veloce.regione}: ${primo.giorniDallaGazzetta - veloce.giorniDallaGazzetta} giorni recuperabili (stima).`);
+      div.append(p);
+      if (primo.avviso) {
+        const avviso = crea('p', '', primo.avviso + ' ');
+        avviso.style.marginTop = '12px';
+        if (primo.urlAvviso) avviso.append(collegamento('Leggi la sentenza', primo.urlAvviso));
+        div.append(avviso);
+      }
+      return div;
+    }
+    $('regione').addEventListener('change', async () => {
+      await casoPronto;
+      $('rispostaRegione').textContent = '';
+      if ($('regione').value && caso) $('rispostaRegione').append(rispostaPer($('regione').value, false));
+    });
+
+    // ---------- Accesso lato paziente: cartelle inventate ----------
+    let pazienti = [], paziente = null, malattiaCercata = null, studi = [], tutteMalattie = [], registro = null;
+    // Nell'elenco "Cerca gli studi aperti" compaiono solo le malattie nella cartella del paziente.
+    function elencoMalattie() {
+      const mie = paziente ? tutteMalattie.filter(m => paziente.malattie.includes(m.chiave)) : tutteMalattie;
+      $('malattia').replaceChildren(...mie.map(m => new Option(m.nome, m.chiave)));
+    }
+    const malattiePronte = chiama('/api/access/malattie').then(elenco => { tutteMalattie = elenco; elencoMalattie(); });
+    const pazientiPronti = chiama('/api/access/pazienti').then(elenco => {
+      pazienti = elenco;
+      for (const p of elenco) $('paziente').append(new Option(`${p.nome}, ${p.eta} anni, ${p.regione}`, p.chiave));
+    });
+    $('paziente').addEventListener('change', async () => {
+      paziente = pazienti.find(p => p.chiave === $('paziente').value) ?? null;
+      $('cartella').hidden = !paziente;
+      if (paziente) {
+        $('titoloCartella').textContent = paziente.nome;
+        $('sottoCartella').textContent = `${paziente.eta} anni, ${paziente.sesso === 'F' ? 'donna' : 'uomo'}, ${paziente.regione}`;
+        $('righeCartella').textContent = '';
+        for (const r of paziente.cartella) $('righeCartella').append(crea('li', '', r));
+        // La pagina si adatta: la tua Regione e la tua malattia sono già scelte.
+        $('regione').value = paziente.regione;
+        $('regione').dispatchEvent(new Event('change'));
+      }
+      // Cambiando paziente si riparte dallo stato iniziale: niente studi cercati per l'altro paziente,
+      // nessun filtro sulla cartina, e la prima cura del nuovo paziente.
+      studi = []; malattiaCercata = null; regioneScelta = null; curaScelta = null;
+      $('risultatoStudi').hidden = true;
+      $('pannelloCartina').hidden = true;
+      $('filtroRegione').hidden = true;
+      $('citta').value = '';
+      await malattiePronte;
+      elencoMalattie();
+      if (paziente) $('malattia').value = paziente.malattie[0];
+      mostraCurePaziente();
+    });
+
+    // Requisiti di base, calcolati solo su dati certi. Rango: 0 corrisponde e c'è un centro vicino, 1 corrisponde, 2 non corrisponde.
+    function valuta(s) {
+      if (!paziente) return null;
+      if (!paziente.malattie.includes(malattiaCercata)) return { rango: 9, classe: '', testo: 'Questa malattia non è nella tua cartella.' };
+      const anni = t => t && t.includes('ann') ? parseInt(t) : NaN;
+      const minima = anni(s.etaMinima), massima = anni(s.etaMassima);
+      const etaOk = (isNaN(minima) || paziente.eta >= minima) && (isNaN(massima) || paziente.eta <= massima);
+      const sessoOk = s.sesso === 'Donne e uomini' || (s.sesso === 'Solo donne') === (paziente.sesso === 'F');
+      if (!etaOk || !sessoOk)
+        return { rango: 2, classe: 'pericolo', segno: '✕', testo: `Requisiti di base: non corrispondono (${!etaOk ? 'età' : 'sesso'}).` };
+      return s.regioni.has(paziente.regione)
+        ? { rango: 0, classe: 'ok', segno: '✓', testo: `Requisiti di base: corrispondono. C'è un centro in ${paziente.regione}.` }
+        : { rango: 1, classe: 'attenzione', segno: '!', testo: `Requisiti di base: corrispondono, ma nessun centro in ${paziente.regione}.` };
+    }
+
+    // ---------- Cosa posso fare intanto: studi e cartina ----------
+    $('moduloStudi').addEventListener('submit', async e => {
+      e.preventDefault();
+      $('attesaStudi').hidden = false; $('risultatoStudi').hidden = true; $('cercaStudi').disabled = true;
+      try {
+        const r = await chiama('/api/access/studi?malattia=' + encodeURIComponent($('malattia').value));
+        studi = r.studi;
+        registro = { fonte: r.fonte, aggiornato: r.aggiornato };
+        malattiaCercata = $('malattia').value;
+        await cartinaPronta;
+        assegnaRegioni();
+        // Di default si apre sulla Regione del paziente (se lì c'è almeno uno studio); il filtro si toglie con un clic.
+        regioneScelta = paziente && studi.some(s => s.regioni.has(paziente.regione)) ? paziente.regione : null;
+        disegnaCartina();
+        $('pannelloCartina').hidden = false;
+        const citta = new Set(studi.flatMap(s => s.centri.map(c => c.citta)));
+        const regioni = new Set(studi.flatMap(s => [...s.regioni]));
+        const sommaCartina = studi.reduce((n, s) => n + s.regioni.size, 0);
+        $('quantiStudi').textContent = quanti(studi.length, 'studio aperto', 'studi aperti') + ' in Italia';
+        $('fraseStudi').textContent = `${r.malattia}: studi che oggi cercano partecipanti, in ${citta.size} città di ${regioni.size} Regioni. ` +
+          `${studi.filter(s => s.conTrattamento).length} provano un trattamento, gli altri osservano e raccolgono dati.` +
+          (sommaCartina > studi.length ? ` Sulla cartina uno studio con centri in più Regioni è contato in ognuna: per questo la somma dei numeri (${sommaCartina}) è più alta di ${studi.length}.` : '');
+        $('fonteStudi').textContent = `Fonte: ClinicalTrials.gov (${r.fonte}, aggiornato il ${new Date(r.aggiornato).toLocaleDateString('it-IT')}).`;
+        $('citta').value = '';
+        aggiornaFiltro();
+        $('risultatoStudi').hidden = false;
+      } catch (errore) { alert(errore.message); }
+      finally { $('attesaStudi').hidden = true; $('cercaStudi').disabled = false; }
+    });
+    $('citta').addEventListener('input', mostraStudi);
+    const quanti = (n, uno, tanti) => `${n} ${n === 1 ? uno : tanti}`;
+
+    // Cartina: ogni centro ha le sue coordinate; qui si capisce in quale Regione cade.
+    let italia = null, regioneScelta = null;
+    const cartinaPronta = fetch('/italia.json').then(r => r.json()).then(j => { italia = j; });
+    const SCALA = ['#dbe7f1', '#a9c6de', '#6f9fc6', '#3577a8', '#1f4f77'];
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function dentro(anello, x, y) {
+      let si = false;
+      for (let i = 0, j = anello.length - 2; i < anello.length; j = i, i += 2) {
+        const xi = anello[i], yi = anello[i + 1], xj = anello[j], yj = anello[j + 1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) si = !si;
+      }
+      return si;
+    }
+    function regioneDi(lat, lon) {
+      const x = (lon - italia.lon0) * italia.kx, y = (italia.lat0 - lat) * italia.ky;
+      for (const r of italia.regioni) if (r.anelli.some(a => dentro(a, x, y))) return r.nome;
+      // Città sulla costa: i confini sono semplificati, vale la Regione più vicina.
+      let vicina = null, minima = Infinity;
+      for (const r of italia.regioni) for (const a of r.anelli) for (let i = 0; i < a.length; i += 2) {
+        const d = (a[i] - x) ** 2 + (a[i + 1] - y) ** 2;
+        if (d < minima) { minima = d; vicina = r.nome; }
+      }
+      return minima < 400 ? vicina : null;
+    }
+    // Nel registro le coordinate a volte sono sbagliate (un centro di Roma risulta in pianura padana):
+    // valgono prima la Regione scritta nella scheda e il nome della città, le coordinate solo come ultima risorsa.
+    const PER_NOME = {
+      'abruzzo': 'Abruzzo', 'basilicata': 'Basilicata', 'calabria': 'Calabria', 'campania': 'Campania', 'emilia-romagna': 'Emilia-Romagna', 'emilia romagna': 'Emilia-Romagna',
+      'friuli-venezia giulia': 'Friuli-Venezia Giulia', 'friuli venezia giulia': 'Friuli-Venezia Giulia', 'lazio': 'Lazio', 'latium': 'Lazio', 'liguria': 'Liguria',
+      'lombardia': 'Lombardia', 'lombardy': 'Lombardia', 'marche': 'Marche', 'the marches': 'Marche', 'molise': 'Molise', 'piemonte': 'Piemonte', 'piedmont': 'Piemonte',
+      'puglia': 'Puglia', 'apulia': 'Puglia', 'sardegna': 'Sardegna', 'sardinia': 'Sardegna', 'sicilia': 'Sicilia', 'sicily': 'Sicilia', 'toscana': 'Toscana', 'tuscany': 'Toscana',
+      'trentino-alto adige': 'Trentino-Alto Adige', 'umbria': 'Umbria', "valle d'aosta": "Valle d'Aosta", 'aosta valley': "Valle d'Aosta", 'veneto': 'Veneto',
+      'rome': 'Lazio', 'roma': 'Lazio', 'milan': 'Lombardia', 'milano': 'Lombardia', 'naples': 'Campania', 'napoli': 'Campania', 'turin': 'Piemonte', 'torino': 'Piemonte',
+      'florence': 'Toscana', 'firenze': 'Toscana', 'palermo': 'Sicilia', 'catania': 'Sicilia', 'messina': 'Sicilia', 'bari': 'Puglia', 'bologna': 'Emilia-Romagna',
+      'genoa': 'Liguria', 'genova': 'Liguria', 'venice': 'Veneto', 'venezia': 'Veneto', 'padua': 'Veneto', 'padova': 'Veneto', 'verona': 'Veneto', 'cagliari': 'Sardegna',
+      'perugia': 'Umbria', 'ancona': 'Marche', 'pisa': 'Toscana', 'trieste': 'Friuli-Venezia Giulia', 'catanzaro': 'Calabria'
+    };
+    function assegnaRegioni() {
+      const perCitta = {};
+      for (const s of studi) for (const c of s.centri) {
+        c.regione = PER_NOME[(c.provincia ?? '').trim().toLowerCase()] ?? PER_NOME[c.citta.trim().toLowerCase()]
+          ?? (c.lat != null && c.lon != null ? regioneDi(c.lat, c.lon) : null);
+        if (c.regione) perCitta[c.citta] = c.regione;
+      }
+      for (const s of studi) {
+        for (const c of s.centri) c.regione ??= perCitta[c.citta] ?? null;
+        s.regioni = new Set(s.centri.map(c => c.regione).filter(Boolean));
+      }
+    }
+    function disegnaCartina() {
+      const svg = $('cartina');
+      svg.textContent = '';
+      const [x0, y0, x1, y1] = italia.riquadro;
+      svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+      const conta = {};
+      for (const s of studi) for (const r of s.regioni) conta[r] = (conta[r] ?? 0) + 1;
+      const massimo = Math.max(1, ...Object.values(conta));
+      const etichette = [];
+      for (const r of italia.regioni) {
+        const n = conta[r.nome] ?? 0;
+        const passo = n ? Math.min(4, Math.ceil(n / massimo * 5) - 1) : -1;
+        const forma = document.createElementNS(NS, 'path');
+        forma.setAttribute('d', r.anelli.map(a => 'M' + a.join(' ') + 'Z').join(''));
+        forma.setAttribute('fill', n ? SCALA[passo] : '#e9e2d6');
+        forma.setAttribute('tabindex', '0');
+        forma.setAttribute('role', 'button');
+        forma.setAttribute('aria-label', `${r.nome}: ${n} studi aperti`);
+        forma.dataset.regione = r.nome;
+        const titolo = document.createElementNS(NS, 'title');
+        titolo.textContent = `${r.nome}: ${n} studi aperti`;
+        forma.append(titolo);
+        const attiva = () => { regioneScelta = regioneScelta === r.nome ? null : r.nome; aggiornaFiltro(); };
+        forma.addEventListener('click', attiva);
+        forma.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); attiva(); } });
+        svg.append(forma);
+        if (n) {
+          const a = r.anelli.reduce((p, q) => q.length > p.length ? q : p);
+          let sx = 0, sy = 0;
+          for (let i = 0; i < a.length; i += 2) { sx += a[i]; sy += a[i + 1]; }
+          etichette.push({ x: sx / (a.length / 2), y: sy / (a.length / 2), n, passo });
+        }
+      }
+      for (const e of etichette) {
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', e.x.toFixed(1)); t.setAttribute('y', e.y.toFixed(1));
+        t.setAttribute('fill', e.passo >= 2 ? '#fff' : '#12202b');
+        t.setAttribute('stroke', SCALA[e.passo]);
+        t.textContent = e.n;
+        svg.append(t);
+      }
+      const scala = $('scala');
+      scala.textContent = '';
+      scala.append('Meno');
+      for (const c of SCALA) { const i = crea('i'); i.style.background = c; scala.append(i); }
+      scala.append('Più studi');
+      $('fonteCartina').textContent = italia.fonte + '. Uno studio con centri in più Regioni è contato in ciascuna.';
+    }
+    function aggiornaFiltro() {
+      for (const forma of $('cartina').querySelectorAll('path')) {
+        const scelta = forma.dataset.regione === regioneScelta;
+        forma.classList.toggle('scelta', scelta);
+        forma.setAttribute('aria-pressed', scelta);
+        if (scelta) $('cartina').insertBefore(forma, $('cartina').querySelector('text'));
+      }
+      $('filtroRegione').hidden = !regioneScelta;
+      $('nomeFiltro').textContent = regioneScelta ? 'Solo ' + regioneScelta : '';
+      mostraStudi();
+    }
+    $('togliFiltro').addEventListener('click', () => { regioneScelta = null; aggiornaFiltro(); });
+
+    // Le città nel registro sono in inglese: accettiamo anche i nomi italiani più comuni.
+    const CITTA = { roma: 'rome', milano: 'milan', napoli: 'naples', torino: 'turin', firenze: 'florence', genova: 'genoa', venezia: 'venice', padova: 'padua', mantova: 'mantua' };
+    function mostraStudi() {
+      const cerca = $('citta').value.trim().toLowerCase();
+      const chiave = CITTA[cerca] ?? cerca;
+      const elenco = $('elencoStudi');
+      elenco.textContent = '';
+      const visibili = studi.filter(s => (!regioneScelta || s.regioni.has(regioneScelta)) && (!chiave || s.centri.some(c => c.citta.toLowerCase().includes(chiave))));
+      const riepilogo = $('riepilogoProfilo');
+      riepilogo.hidden = !paziente || visibili.length === 0;
+      if (visibili.length === 0) {
+        elenco.append(crea('p', 'perchi', regioneScelta && !chiave ? `Nessuno studio aperto in ${regioneScelta} per questa malattia. Guarda le Regioni vicine sulla cartina.`
+          : 'Nessuno studio aperto in questa città. Prova con una città vicina.'));
+        return;
+      }
+      // Con una cartella aperta: prima gli studi i cui requisiti di base corrispondono.
+      if (paziente) {
+        const esiti = visibili.map(valuta);
+        visibili.sort((a, b) => valuta(a).rango - valuta(b).rango);
+        const si = esiti.filter(e => e.rango <= 1).length, vicini = esiti.filter(e => e.rango === 0).length;
+        const inRegione = visibili.filter(s => s.regioni.has(paziente.regione)).length;
+        const luogo = regioneScelta ? `con un centro in ${regioneScelta}` : chiave ? `a ${$('citta').value.trim()}` : 'in tutta Italia';
+        let frase = `Per ${paziente.nome}: qui sotto ${quanti(visibili.length, 'studio', 'studi')} ${luogo}` +
+          (visibili.length < studi.length ? ` (su ${studi.length} in Italia)` : '') +
+          `. In ${si} di questi i requisiti di base (età e sesso) corrispondono.`;
+        if (!regioneScelta && !chiave)
+          frase += inRegione
+            ? ` ${inRegione === 1 ? '1 ha' : inRegione + ' hanno'} un centro in ${paziente.regione}: in ${vicini} i requisiti corrispondono.`
+            : ` Nessuno ha un centro in ${paziente.regione}: guarda le Regioni vicine sulla cartina.`;
+        if (regioneScelta) frase += ' Per vederli tutti, togli il filtro o scegli un\'altra Regione sulla cartina.';
+        riepilogo.textContent = paziente.malattie.includes(malattiaCercata)
+          ? frase
+          : `Nella cartella di ${paziente.nome} non c'è questa malattia: gli studi sono mostrati senza confronto.`;
+      }
+      for (const s of visibili.slice(0, 12)) elenco.append(schedaStudio(s, chiave));
+      if (visibili.length > 12) elenco.append(crea('p', 'nota', `Altri ${visibili.length - 12} studi: restringi la ricerca con la città o con la cartina.`));
+    }
+
+    // Icona con le stelline: segnala i contenuti scritti dall'AI.
+    function stelline() {
+      const icona = document.createElementNS(NS, 'svg');
+      icona.setAttribute('viewBox', '0 0 24 24');
+      icona.setAttribute('class', 'icona-ai');
+      icona.setAttribute('role', 'img');
+      icona.setAttribute('aria-label', 'AI');
+      for (const d of ['M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z', 'M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z', 'M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z']) {
+        const tratto = document.createElementNS(NS, 'path');
+        tratto.setAttribute('d', d);
+        icona.append(tratto);
+      }
+      return icona;
+    }
+
+    // Busta in alto a destra: solo dimostrativa, per ora non invia nulla.
+    function bustaMedico() {
+      const b = crea('button', 'invia-medico');
+      b.type = 'button';
+      b.title = 'Invia al medico di base';
+      b.setAttribute('aria-label', 'Invia al medico di base (dimostrativo)');
+      const icona = document.createElementNS(NS, 'svg');
+      icona.setAttribute('viewBox', '0 0 24 24');
+      icona.setAttribute('aria-hidden', 'true');
+      for (const d of ['M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z', 'M3.5 6l8.5 7 8.5-7']) {
+        const tratto = document.createElementNS(NS, 'path');
+        tratto.setAttribute('d', d);
+        icona.append(tratto);
+      }
+      b.append(icona);
+      return b;
+    }
+
+    function schedaStudio(s, chiave) {
+      const div = crea('div', 'studio');
+      div.append(bustaMedico());
+      const gettoni = crea('div', 'gettoni');
+      gettoni.append(crea('span', 'gettone' + (s.conTrattamento ? ' pieno' : ''), s.conTrattamento ? 'Prova un trattamento' : 'Osserva e raccoglie dati'));
+      if (s.fase) gettoni.append(crea('span', 'gettone', s.fase));
+      gettoni.append(crea('span', 'gettone', s.sesso));
+      const eta = s.etaMinima && s.etaMassima ? `Da ${s.etaMinima} a ${s.etaMassima}` : s.etaMinima ? `Da ${s.etaMinima}` : s.etaMassima ? `Fino a ${s.etaMassima}` : null;
+      if (eta) gettoni.append(crea('span', 'gettone', eta));
+      const titolo = crea('h4', '', 'Studio ' + s.nct);
+      const originale = crea('p', 'originale', 'Titolo originale: ' + s.titoloOriginale);
+      const citta = [...new Set(s.centri.map(c => c.citta))];
+      const centriVisibili = s.centri.filter(c => (!regioneScelta || c.regione === regioneScelta) && (!chiave || c.citta.toLowerCase().includes(chiave)));
+      const mostrate = chiave || regioneScelta ? [...new Set(centriVisibili.map(c => c.citta))] : citta.slice(0, 8);
+      const dove = crea('p', 'dove', 'Dove: ' + mostrate.join(', ') + (citta.length > mostrate.length ? ` e altre ${citta.length - mostrate.length} città` : ''));
+      // Tre linguette: Spiegamelo, Confronta, Scheda per il medico. Se ne vede una per volta;
+      // il contenuto si carica al primo clic e resta, così si può passare dall'una all'altra.
+      const azioni = crea('div', 'azioni');
+      azioni.setAttribute('role', 'tablist');
+      azioni.setAttribute('aria-label', 'Approfondisci lo studio ' + s.nct);
+      const linguette = [], pannelli = crea('div');
+      function apri(x) {
+        const giaAperta = x.bottone.getAttribute('aria-selected') === 'true';
+        for (const l of linguette) {
+          const attiva = l === x && !giaAperta;   // un secondo clic sulla linguetta aperta la chiude
+          l.bottone.setAttribute('aria-selected', attiva);
+          l.pannello.hidden = !attiva;
+        }
+        if (!giaAperta && !x.pannello.childElementCount && !x.inCorso) carica(x);
+      }
+      async function carica(x) {
+        x.inCorso = true; x.testo.textContent = x.attesa;
+        try { x.pannello.append(await x.carica()); }
+        catch (errore) {
+          alert(errore.message);
+          x.bottone.setAttribute('aria-selected', false); x.pannello.hidden = true;
+        }
+        finally { x.inCorso = false; x.testo.textContent = x.etichetta; }
+      }
+      function linguetta(etichetta, attesa, caricaContenuto, conAi = false) {
+        const bottone = crea('button', conAi ? 'con-ai' : '');
+        if (conAi) bottone.append(stelline());
+        const testo = crea('span', '', etichetta);
+        bottone.append(testo);
+        bottone.type = 'button';
+        bottone.setAttribute('role', 'tab');
+        bottone.setAttribute('aria-selected', false);
+        const pannello = crea('div');
+        pannello.setAttribute('role', 'tabpanel');
+        pannello.id = `studio-${s.nct}-${linguette.length}`;
+        pannello.hidden = true;
+        bottone.setAttribute('aria-controls', pannello.id);
+        const x = { bottone, testo, pannello, etichetta, attesa, carica: caricaContenuto };
+        bottone.addEventListener('click', () => apri(x));
+        linguette.push(x);
+        azioni.append(bottone);
+        pannelli.append(pannello);
+      }
+
+      linguetta('Spiegamelo', "L'AI legge…", async () => {
+        const x = await invia(`/api/access/studi/${s.nct}/spiega?malattia=${encodeURIComponent(malattiaCercata)}`);
+        titolo.textContent = x.titolo;
+        const sp = crea('div', 'spiegazione');
+        const ai = crea('span', 'etichetta-ai', "scritto dall'AI");
+        ai.style.marginLeft = '0';
+        const ul = crea('ul');
+        for (const v of x.perChi) ul.append(crea('li', '', v));
+        sp.append(ai, crea('p', '', x.cosaStudia), crea('strong', '', 'Chi cercano'), ul, crea('strong', '', 'Cosa comporta'), crea('p', '', x.cosaComporta),
+          crea('p', 'nota', 'Centri: ' + centriVisibili.slice(0, 6).map(c => `${c.struttura} (${c.citta})`).join('; ')),
+          crea('p', 'consiglio', `Porta al tuo medico il codice ${s.nct}: è lui a valutare se questo studio può riguardarti e a contattare il centro.`));
+        return sp;
+      }, true);
+
+      // Pallino: solo dati certi (età, sesso, malattia, centro nella Regione). I criteri clinici li accosta l'AI, a richiesta.
+      const esito = valuta(s);
+      if (esito) {
+        const riga = crea('p', 'esito-profilo' + (esito.classe ? '' : ' neutro'));
+        if (esito.classe) {
+          const segno = crea('span', 'segno ' + esito.classe, esito.segno);
+          segno.setAttribute('aria-hidden', 'true');
+          riga.append(segno);
+        }
+        riga.append(esito.testo);
+        div.append(riga);
+        if (esito.rango <= 1)
+          linguetta('Confronta con cartella', "L'AI confronta…", async () => {
+            const c = await invia(`/api/access/studi/${s.nct}/confronta?malattia=${encodeURIComponent(malattiaCercata)}`, { paziente: paziente.chiave });
+            const sp = crea('div', 'spiegazione');
+            const ai = crea('span', 'etichetta-ai', "confronto fatto dall'AI");
+            ai.style.marginLeft = '0';
+            const ul = crea('ul', 'requisiti');
+            // Nessun giudizio sui criteri clinici: accanto a ogni requisito c'è il dato della cartella che lo riguarda, oppure "da chiedere".
+            for (const q of c.requisiti) {
+              const li = crea('li');
+              const segno = crea('span', 'segno ' + (q.inCartella ? 'info' : 'attenzione'), q.inCartella ? 'i' : '?');
+              segno.setAttribute('aria-hidden', 'true');
+              const testo = crea('span', '', q.requisito);
+              testo.append(crea('small', '', q.inCartella ? 'Nella tua cartella: ' + q.inCartella : 'La cartella non lo dice: da chiedere al medico.'));
+              li.append(segno, testo);
+              ul.append(li);
+            }
+            sp.append(crea('strong', '', 'I requisiti dello studio, accanto ai dati della tua cartella'), crea('br'), ai, ul,
+              crea('p', 'consiglio', 'Porta questo elenco al colloquio. Se un requisito è soddisfatto, e se puoi partecipare, lo valuta il medico dello studio.'));
+            return sp;
+          }, true);
+      }
+      // Scheda per il medico: i dati strutturati del registro, così come sono, senza passare dall'AI.
+      linguetta('Scheda medico', 'Carico…', async () =>
+        schedaMedico(await chiama(`/api/access/studi/${s.nct}/medico?malattia=${encodeURIComponent(malattiaCercata)}`)));
+      div.append(gettoni, titolo, originale, dove, azioni, pannelli);
+      return div;
+    }
+
+    const IN_ITALIANO = {
+      INTERVENTIONAL: 'Interventistico', OBSERVATIONAL: 'Osservazionale', RANDOMIZED: 'Randomizzato', NON_RANDOMIZED: 'Non randomizzato', NA: 'Non applicabile',
+      PARALLEL: 'Gruppi paralleli', SINGLE_GROUP: 'Gruppo singolo', CROSSOVER: 'Crossover', FACTORIAL: 'Fattoriale', SEQUENTIAL: 'Sequenziale',
+      NONE: 'In aperto', SINGLE: 'Singolo cieco', DOUBLE: 'Doppio cieco', TRIPLE: 'Triplo cieco', QUADRUPLE: 'Quadruplo cieco',
+      TREATMENT: 'Trattamento', PREVENTION: 'Prevenzione', DIAGNOSTIC: 'Diagnosi', SUPPORTIVE_CARE: 'Cure di supporto', SCREENING: 'Screening',
+      HEALTH_SERVICES_RESEARCH: 'Ricerca sui servizi sanitari', BASIC_SCIENCE: 'Ricerca di base', OTHER: 'Altro',
+      EXPERIMENTAL: 'Sperimentale', ACTIVE_COMPARATOR: 'Confronto attivo', PLACEBO_COMPARATOR: 'Placebo', NO_INTERVENTION: 'Nessun intervento', SHAM_COMPARATOR: 'Confronto simulato',
+      RECRUITING: 'Aperto', NOT_YET_RECRUITING: 'Non ancora aperto', COMPLETED: 'Concluso', ACTIVE_NOT_RECRUITING: 'Attivo, non arruola', WITHDRAWN: 'Ritirato', SUSPENDED: 'Sospeso',
+      INDUSTRY: 'Industria', NIH: 'Ente pubblico', FED: 'Ente pubblico', OTHER_GOV: 'Ente pubblico', NETWORK: 'Rete di ricerca', INDIV: 'Ricercatore singolo'
+    };
+    const tradotto = v => v == null || v === '' ? null : IN_ITALIANO[v] ?? v;
+
+    function schedaMedico(m) {
+      const sp = crea('div', 'spiegazione');
+      const fonte = crea('div', 'fonte-scheda');
+      fonte.append(crea('strong', '', 'Fonte: ClinicalTrials.gov'),
+        crea('span', '', 'Registro pubblico ufficiale degli studi clinici, gestito dalla National Library of Medicine (NIH, Stati Uniti). ' +
+          'I dati li inserisce il promotore dello studio; qui sono riportati senza modifiche e senza AI, in inglese come nell\'originale.'),
+        crea('small', '', [m.aggiornato && 'Scheda aggiornata dal promotore: ' + m.aggiornato.split('-').reverse().join('/'),
+          registro && `Scaricata il ${new Date(registro.aggiornato).toLocaleDateString('it-IT')}${registro.fonte === 'copia salvata' ? ' (copia salvata: il registro ora non risponde)' : ''}`].filter(Boolean).join(' · ')),
+        collegamento('Apri la scheda originale sul registro', m.url));
+      sp.append(fonte, crea('strong', '', 'Scheda per il medico'));
+      const dl = crea('dl');
+      const riga = (nome, valore) => { if (valore != null && valore !== '') dl.append(crea('dt', '', nome), crea('dd', '', valore)); };
+      riga('Titolo ufficiale', m.titoloUfficiale);
+      riga('Codice', m.nct + (m.codiceUe ? ' · UE ' + m.codiceUe : ''));
+      riga('Disegno', [tradotto(m.tipo), ...m.fasi.filter(f => f !== 'NA').map(f => f.replace('PHASE', 'Fase ')), tradotto(m.assegnazione), tradotto(m.modello), tradotto(m.mascheramento)].filter(Boolean).join(' · '));
+      riga('Scopo', tradotto(m.scopo));
+      riga('Partecipanti previsti', m.partecipanti);
+      riga('Periodo', [m.inizio && 'inizio ' + m.inizio, m.finePrevista && 'fine prevista ' + m.finePrevista].filter(Boolean).join(', '));
+      riga('Promotore', m.promotore === 'OTHER' ? 'Università o ente di ricerca' : tradotto(m.promotore));
+      riga('Età', [m.etaMinima && 'da ' + m.etaMinima, m.etaMassima && 'fino a ' + m.etaMassima].filter(Boolean).join(' '));
+      for (const b of m.bracci) riga('Braccio: ' + (tradotto(b.tipo) ?? ''), [b.nome, b.descrizione].filter(Boolean).join('. '));
+      for (const e of m.esitiPrimari) riga('Esito primario', [e.misura, e.quando].filter(Boolean).join(' · '));
+      if (m.esitiSecondari) riga('Esiti secondari', m.esitiSecondari + ' (nella scheda ufficiale)');
+      sp.append(dl);
+
+      sp.append(crea('strong', '', 'Criteri di inclusione ed esclusione (testo originale)'));
+      const criteri = crea('pre', '', m.criteri ?? 'Non riportati.');
+      criteri.style.cssText = 'font: 14px/1.5 system-ui, "Segoe UI", Arial, sans-serif; margin: 8px 0 14px';
+      sp.append(criteri, crea('strong', '', `Centri in Italia (${m.centri.length})`));
+      const ul = crea('ul', 'requisiti');
+      for (const c of m.centri) {
+        const li = crea('li');
+        const aperto = c.stato === 'RECRUITING';
+        const segno = crea('span', 'segno ' + (aperto ? 'ok' : 'attenzione'), aperto ? '✓' : '…');
+        segno.setAttribute('aria-hidden', 'true');
+        const testo = crea('span', '', c.struttura);
+        testo.append(crea('small', '', `${c.citta} · ${tradotto(c.stato) ?? 'Stato non indicato'}`));
+        li.append(segno, testo);
+        ul.append(li);
+      }
+      sp.append(ul);
+      return sp;
+    }
+
+    // ---------- Accesso lato Regione ----------
+    const campiAnagrafica = [...document.querySelectorAll('[data-campo]')];
+    const leggiAnagrafica = () => Object.fromEntries(campiAnagrafica.map(c => [c.dataset.campo, c.value.trim()]));
+    async function entraComeRegione() {
+      const regione = $('regioneRiuso').value;
+      let dati = {}, origine = 'Nessun dato per questa Regione: compila i campi prima di preparare la nota.', stato = 'Anagrafica da compilare';
+      try {
+        const nota = await chiama('/api/access/anagrafica?regione=' + encodeURIComponent(regione));
+        if (nota.ufficio) { dati = nota; origine = nota.origine ?? ''; stato = 'Anagrafica già compilata'; }
+      } catch { /* senza dati noti si parte dai campi vuoti */ }
+      for (const c of campiAnagrafica) c.value = dati[c.dataset.campo] ?? '';
+      $('origineAnagrafica').textContent = origine;
+      $('nomeEnte').textContent = 'Regione ' + regione;
+      $('statoEnte').textContent = stato;
+      $('titoloMiaRegione').textContent = `${regione} sulla tirzepatide (già in Gazzetta)`;
+      $('risultatoRiuso').hidden = true;
+      await casoPronto;
+      $('miaRegione').textContent = '';
+      if (caso) $('miaRegione').append(rispostaPer(regione, true));
+      aggiornaPanoramica();
+      // Cambiando Regione cambiano le spunte salvate: il pacchetto si ricarica.
+      pacchettoDi = null;
+      if (!$('s-pacchetto').hidden) preparaPacchetto();
+    }
+    $('regioneRiuso').addEventListener('change', entraComeRegione);
+    for (const voce of ['Intestazione', 'Protocollo', 'Destinatari', 'Oggetto', 'Riferimento alla determina', 'Dati del farmaco', 'Decisioni della Regione', 'Firma'])
+      $('schemaStandard').append(crea('span', 'gettone', voce));
+
+    // ---------- La cura su cui lavora la Regione ----------
+    let curaRegione = null;
+    const curaAttuale = () => percorsi.find(p => p.chiave === curaRegione) ?? null;
+    function aggiornaCuraRegione() {
+      const p = curaAttuale();
+      if (!p) return;
+      const prima = p.primaDellaGazzetta;
+      $('curaEnte').textContent = 'Cura: ' + p.principioAttivo;
+      // La cura scelta è ripetuta in testa a ogni sezione della Regione, con il modo per cambiarla.
+      for (const striscia of document.querySelectorAll('[data-cura-scelta]')) {
+        striscia.textContent = '';
+        const cambia = crea('button', '', 'Cambia cura');
+        cambia.type = 'button';
+        cambia.addEventListener('click', () => { scegli($('i-percorsi')); window.scrollTo({ top: 0 }); });
+        striscia.append(crea('span', '', 'Cura selezionata:'), crea('strong', '', p.principioAttivo),
+          crea('span', 'stato', prima ? `rimborso approvato il ${p.esito.dataCda}, non ancora in Gazzetta` : `in Gazzetta, rimborsata ${conElisione('dal', p.validoDal)}`), cambia);
+      }
+      if (allegata && allegata.cura !== p.chiave) { allegata = null; $('statoAllegato').textContent = ''; }
+      aggiornaFonte();
+      aggiornaGazzetta();
+      if (prima) {
+        $('testoEsito').textContent = `La determina di rimborso non esiste ancora: AIFA ha approvato il rimborso il ${p.esito.dataCda} e la pubblicazione è attesa nelle prossime settimane. ` +
+          `Le carte si preparano dall'esito pubblico: ${p.esito.fonteEsito}.`;
+        $('linkEsito').href = p.esito.urlEsito;
+      }
+      // Riusare l'atto di un'altra Regione ha senso solo se qualcuna l'ha già scritto.
+      $('sceltaAtto').hidden = !p.conAttiRegionali;
+      $('spiegaSchema').textContent = prima
+        ? "La determina non è ancora pubblicata: i dati del farmaco vengono dall'esito di AIFA."
+        : 'I dati del farmaco vengono letti dalla determina.';
+      document.querySelector(`input[name="origine"][value="${p.conAttiRegionali ? 'atto' : 'schema'}"]`).checked = true;
+      $('risultato').hidden = true;
+      $('risultatoRiuso').hidden = true;
+      pacchettoDi = null;
+      aggiornaPanoramica();
+      if (!$('s-pacchetto').hidden) preparaPacchetto();
+    }
+
+    // Il pacchetto si prepara da solo quando si apre la sezione: dall'esito di AIFA se la determina non c'è ancora,
+    // dal testo della determina (letto dall'AI) se è già in Gazzetta. Una volta pronto non si rifà.
+    let pacchettoDi = null;
+    let allegata = null;   // la determina allegata a mano dall'operatore, per la cura in corso
+
+    // Quale fonte si vede a sinistra: l'esito di AIFA, la determina in archivio, o quella allegata.
+    function aggiornaFonte() {
+      const p = curaAttuale();
+      if (!p) return;
+      const haAllegato = !!allegata && allegata.cura === p.chiave;
+      const soloEsito = p.primaDellaGazzetta && !haAllegato;
+      $('pacchettoAnticipato').hidden = !soloEsito;
+      $('modulo').hidden = soloEsito;
+      const g = p.inGazzetta;
+      $('titoloFonte').textContent = haAllegato ? 'La fonte: la determina allegata'
+        : g?.soloAvviso ? 'La fonte: la determina (portale TrovaNormeFarmaco)' : 'La fonte: la determina in Gazzetta';
+      $('notaFonte').textContent = haAllegato
+        ? `Allegata dall'operatore: ${allegata.nome}.`
+        : g ? `${g.determina} ${conElisione('del', g.dataDetermina)}; ${g.soloAvviso ? 'avviso nella' : ''} Gazzetta Ufficiale n. ${g.numeroGazzetta} ${conElisione('del', g.dataGazzetta)}. ` +
+              'Il nome commerciale è sostituito dal principio attivo. Caricata in automatico.' : '';
+      if (haAllegato) $('testo').value = allegata.testo;
+      $('spiegaAllega').textContent = p.primaDellaGazzetta
+        ? 'Quando la determina viene pubblicata, l\'operatore la allega qui: l\'AI la legge e le voci «da confermare» si completano con i dati ufficiali.'
+        : 'La determina di questa cura è già caricata. Se serve, l\'operatore può allegare un\'altra versione: l\'AI la legge e le carte si rifanno.';
+    }
+
+    async function preparaPacchetto() {
+      const p = curaAttuale();
+      if (!p || pacchettoDi === p.chiave) return;
+      pacchettoDi = p.chiave;
+      $('risultato').hidden = true;
+      $('attesa').hidden = false;
+      // Se nel frattempo viene scelta un'altra cura, questo risultato non si mostra: ci pensa la nuova preparazione.
+      const ancoraQuesta = () => curaRegione === p.chiave && pacchettoDi === p.chiave;
+      try {
+        let scheda;
+        if (allegata && allegata.cura === p.chiave) {
+          $('testoAttesaPacchetto').textContent = "L'AI sta leggendo la determina allegata…";
+          scheda = await invia('/api/access/analizza', { testo: allegata.testo });
+        } else if (p.primaDellaGazzetta) {
+          $('testoAttesaPacchetto').textContent = "L'AI prepara le carte dall'esito di AIFA…";
+          scheda = await invia('/api/access/anticipa', { cura: p.chiave });
+        } else {
+          $('testoAttesaPacchetto').textContent = "L'AI sta leggendo la determina…";
+          const testo = await (await fetch('/api/access/determina?cura=' + encodeURIComponent(p.chiave))).text();
+          if (!ancoraQuesta()) return;
+          $('testo').value = testo;
+          scheda = await invia('/api/access/analizza', { testo: testo.trim() });
+        }
+        if (!ancoraQuesta()) return;
+        mostra(scheda);
+        segnaPronto('pacchetto');
+      } catch (errore) { if (ancoraQuesta()) { pacchettoDi = null; alert(errore.message); } }
+      finally { if (curaRegione === p.chiave) $('attesa').hidden = true; }
+    }
+
+    // "La mia Regione" dipende dalla cura: se non è ancora in Gazzetta non ci sono atti da confrontare,
+    // conta sapere quanto manca e che cosa è già pronto.
+    const preparativi = {};   // per cura e Regione: cosa è stato preparato in questa sessione
+    const chiavePreparativi = () => curaRegione + '|' + $('regioneRiuso').value;
+    function segnaPronto(cosa) {
+      (preparativi[chiavePreparativi()] ??= {})[cosa] = true;
+      aggiornaPanoramica();
+    }
+    function aggiornaPanoramica() {
+      const p = curaAttuale();
+      if (!p) return;
+      const regione = $('regioneRiuso').value, prima = p.primaDellaGazzetta, senzaAtti = !p.conAttiRegionali;
+      $('sinistraPrima').hidden = !senzaAtti;
+      $('sinistraAtti').hidden = senzaAtti;
+      $('titoloPanoramica').firstChild.textContent = !senzaAtti ? 'La mia Regione, rispetto alle altre'
+        : prima ? `Regione ${regione}: i preparativi prima della Gazzetta` : `Regione ${regione}: i preparativi dopo la Gazzetta`;
+      // Senza atti regionali su questa cura non c'è nulla da confrontare: la colonna destra sparisce.
+      $('destraConfronto').hidden = !p.conAttiRegionali;
+      $('colonnePanoramica').classList.toggle('singola', !p.conAttiRegionali);
+      if (!senzaAtti) return;
+
+      const passati = p.giorniDallUltimaTappa;
+      const avviso = prima ? avvisiPer(p.chiave)[0] : null;
+      $('numeriFinestra').textContent = '';
+      $('notaFinestra').hidden = !prima || !!avviso;
+      if (!prima) {
+        // Già pubblicata: il rimborso corre, e ogni giorno senza atto è un giorno in cui i pazienti aspettano.
+        const giorni = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.validoDal + 'T00:00:00')) / 86400000);
+        $('titoloFinestra').textContent = `${p.principioAttivo}: rimborsata, ora tocca alla Regione`;
+        $('numeriFinestra').append(numero(dataIt(p.validoDal), `rimborso attivo (avviso in Gazzetta n. ${p.inGazzetta.numeroGazzetta})`),
+          numero(Math.max(0, giorni), 'giorni da quando è rimborsata'));
+      } else if (avviso) {
+        $('titoloFinestra').textContent = `${p.principioAttivo}: l'avviso in Gazzetta è uscito`;
+        $('numeriFinestra').append(numero(dataIt(avviso.dataGazzetta), `avviso in Gazzetta Ufficiale n. ${avviso.numeroGazzetta}`),
+          numero(dataIt(avviso.validoDal), 'rimborso attivo da questo giorno'));
+      } else {
+        $('titoloFinestra').textContent = `${p.principioAttivo}: quanto manca all'avviso in Gazzetta`;
+        $('numeriFinestra').append(numero(passati, `giorni dal via libera di AIFA (${p.esito.dataCda})`),
+          numero(`${Math.max(0, 21 - passati)}–${Math.max(0, 56 - passati)}`, "giorni all'avviso, secondo i casi recenti"));
+      }
+
+      const fatto = { ...(preparativi[chiavePreparativi()] ?? {}) };
+      // La pubblicazione per i pazienti è salvata sul server: vale anche dopo aver ricaricato la pagina.
+      fatto.pubblicato = pubblicati.some(x => x.farmaco === p.principioAttivo && x.regione === regione);
+      // Atti della Regione: per alcune cure è stato verificato a mano che non ce ne sono ancora.
+      const verifica = (p.nessunAtto ?? []).find(v => v.regione === regione);
+      const spiega = $('spiegaPronta');
+      spiega.textContent = '';
+      if (prima) spiega.append('Per questa cura nessuna Regione ha ancora un atto: il rimborso non è attivo. Questo è lo stato dei preparativi della tua Regione.');
+      else if (verifica) {
+        spiega.append(`Nessun atto della Regione ${regione} su questa cura: verificato il ${dataIt(verifica.verificatoIl)} nell'`,
+          collegamento(verifica.fonte, verifica.url), '. Questo è lo stato dei preparativi.');
+      } else spiega.append(`Non è stato verificato se la Regione ${regione} ha già un atto su questa cura. Questo è lo stato dei preparativi.`);
+
+      const voci = [
+        ['pacchetto', prima ? 'Pacchetto anticipato' : 'Pacchetto del giorno zero', 'Scheda per il prontuario e spiegazione per i pazienti.'],
+        ['nota', 'Nota della Regione', prima ? "Pronta da firmare il giorno dell'avviso: mancano solo gli estremi della determina." : 'Da firmare: indica i centri che possono usare il farmaco.'],
+        ['pubblicato', 'Spiegazione pubblicata per i pazienti', 'I pazienti la leggono nella loro area.']
+      ];
+      const lista = $('statoPreparativi');
+      lista.textContent = '';
+      for (const [chiave, nome, descrizione] of voci) {
+        const li = crea('li');
+        const segno = crea('span', 'segno ' + (fatto[chiave] ? 'ok' : 'attenzione'), fatto[chiave] ? '✓' : '…');
+        segno.setAttribute('aria-hidden', 'true');
+        const testo = crea('span', '', nome);
+        testo.append(crea('small', '', (fatto[chiave] ? 'Fatto. ' : 'Da fare. ') + descrizione));
+        li.append(segno, testo);
+        lista.append(li);
+      }
+      const azioni = $('azioniPreparativi');
+      azioni.textContent = '';
+      for (const [testo, linguetta, classe] of [[prima ? 'Prepara il pacchetto anticipato' : 'Apri il pacchetto del giorno zero', 'i-pacchetto', 'primario'], ['Prepara la nota della Regione', 'l-nota', 'secondario']]) {
+        const b = crea('button', classe, testo);
+        b.type = 'button';
+        b.addEventListener('click', () => vaiA(linguetta));
+        azioni.append(b);
+      }
+    }
+    // ---------- Cure in percorso (area Regione) ----------
+    // Lato paziente: le nuove cure per la sua malattia (senza accesso, tutte).
+    function tappeIn(ol, p) {
+      ol.textContent = '';
+      for (const t of p.tappe) {
+        const li = crea('li', t.fase === 'Gazzetta Ufficiale' ? 'gazzetta' : '');
+        li.append(crea('span', 'punto'));
+        if (t.giorniDallaPrecedente != null) {
+          const attesa = crea('div', 'attesa-giorni' + (t.giorniDallaPrecedente > 180 ? ' lunga' : ''));
+          attesa.append(crea('b', '', t.giorniDallaPrecedente + ' giorni'), ' dopo');
+          li.append(attesa);
+        }
+        const tappa = crea('div', 'tappa');
+        const cosa = crea('div', 'cosa', t.evento);
+        if (t.fase) cosa.append(crea('span', 'fase', t.fase));
+        tappa.append(crea('div', 'quando', dataIt(t.data)), cosa);
+        if (t.url) { const fonte = collegamento('Fonte: ' + (t.fonte ?? 'atto pubblico'), t.url); fonte.style.fontSize = '14px'; tappa.append(fonte); }
+        li.append(tappa);
+        ol.append(li);
+      }
+      if (p.prossima) {
+        const li = crea('li', 'attesa-tappa');
+        li.append(crea('span', 'punto'));
+        const attesa = crea('div', 'attesa-giorni');
+        attesa.append(crea('b', '', p.giorniDallUltimaTappa + ' giorni'), ' fa l\'ultima tappa');
+        const tappa = crea('div', 'tappa');
+        tappa.append(crea('div', 'quando', 'Prossima tappa'), crea('div', 'cosa', p.prossima));
+        li.append(attesa, tappa);
+        ol.append(li);
+      }
+    }
+    let curaScelta = null;
+    function scegliCura(p, bottone) {
+      curaScelta = p.chiave;
+      for (const b of $('curePaziente').children) b.setAttribute('aria-selected', b === bottone);
+      // Solo per le cure già in Gazzetta ci sono gli atti delle Regioni da confrontare.
+      $('soloReale').hidden = !p.conAttiRegionali;
+      $('cartaReale').hidden = !p.conAttiRegionali;
+      $('cartaCura').hidden = p.conAttiRegionali;
+      aggiornaPubblicato();
+      if (p.conAttiRegionali) return;
+      $('occhielloCura').textContent = p.primaDellaGazzetta ? 'Caso reale · rimborso approvato, non ancora attivo' : 'Caso reale · rimborsato';
+      $('titoloCura').textContent = p.principioAttivo;
+      $('indicazioneCura').textContent = p.indicazione;
+      $('statoCura').textContent = '';
+      $('statoCura').append(crea('span', 'grande', p.stato), crea('p', '', p.perIlPaziente ?? ''));
+      tappeIn($('lineaCura'), p);
+    }
+    function mostraCurePaziente() {
+      const malattia = paziente?.malattie[0] ?? null;
+      const nome = malattia ? [...$('malattia').options].find(o => o.value === malattia)?.text : null;
+      $('titoloCure').textContent = nome ? `Le nuove cure per: ${nome.toLowerCase()}` : 'Le nuove cure in percorso';
+      const mie = percorsi.filter(p => !malattia || p.malattia === malattia);
+      const scatola = $('curePaziente');
+      scatola.textContent = '';
+      for (const p of mie) {
+        const b = crea('button', 'voce-percorso');
+        b.type = 'button';
+        b.setAttribute('role', 'option');
+        b.dataset.curaPaziente = p.chiave;
+        const riga = crea('span', 'gettoni');
+        riga.append(crea('span', 'gettone' + (p.primaDellaGazzetta ? ' urgente' : ' pieno'), p.primaDellaGazzetta ? 'In arrivo' : 'Già rimborsato'),
+                    crea('span', 'gettone', p.stato.split(':')[0]));
+        b.append(riga, crea('strong', '', p.principioAttivo), crea('span', '', p.indicazione), crea('small', '', p.perIlPaziente ?? ''));
+        b.addEventListener('click', () => scegliCura(p, b));
+        scatola.append(b);
+      }
+      if (mie.length === 0) { scatola.append(crea('p', 'perchi', 'Nessuna nuova cura in percorso per questa malattia.')); return; }
+      const indice = Math.max(0, mie.findIndex(p => p.chiave === curaScelta));
+      scegliCura(mie[indice], scatola.children[indice]);
+    }
+    $('vaiIntanto').addEventListener('click', () => { scegli($('i-intanto')); window.scrollTo({ top: 0 }); });
+
+    const percorsiPronti = chiama('/api/access/percorsi').then(async lista => {
+      percorsi = lista;
+      await malattiePronte;
+      mostraCurePaziente();
+      const elencoCure = $('elencoPercorsi');
+      const mostraPercorso = (p, bottone) => {
+        for (const b of elencoCure.children) b.setAttribute('aria-selected', b === bottone);
+        curaRegione = p.chiave;
+        aggiornaCuraRegione();
+        $('tipoPercorso').textContent = p.primaDellaGazzetta ? 'Caso reale · rimborso approvato, non ancora in Gazzetta' : 'Caso reale · già in Gazzetta';
+        $('titoloPercorso').textContent = p.principioAttivo;
+        $('indicazionePercorso').textContent = p.indicazione;
+        const azione = $('azionePercorso');
+        azione.className = 'risposta' + (p.urgente ? '' : ' calma');
+        azione.textContent = '';
+        azione.append(crea('span', 'grande', p.stato), crea('p', '', p.azione));
+        const linea = $('lineaPercorso');
+        linea.textContent = '';
+        p.tappe.forEach((t, i) => {
+          const li = crea('li', t.fase === 'Gazzetta Ufficiale' ? 'gazzetta' : p.urgente && i === p.tappe.length - 1 ? 'access' : '');
+          li.append(crea('span', 'punto'));
+          if (t.giorniDallaPrecedente != null) {
+            const attesa = crea('div', 'attesa-giorni' + (t.giorniDallaPrecedente > 180 ? ' lunga' : ''));
+            attesa.append(crea('b', '', t.giorniDallaPrecedente + ' giorni'), ' dopo');
+            li.append(attesa);
+          }
+          const tappa = crea('div', 'tappa');
+          const cosa = crea('div', 'cosa', t.evento);
+          if (t.fase) cosa.append(crea('span', 'fase', t.fase));
+          tappa.append(crea('div', 'quando', dataIt(t.data)), cosa);
+          if (t.url) { const fonte = collegamento('Fonte: ' + (t.fonte ?? 'atto pubblico'), t.url); fonte.style.fontSize = '14px'; tappa.append(fonte); }
+          li.append(tappa);
+          linea.append(li);
+        });
+        if (p.prossima) {
+          const li = crea('li', 'attesa-tappa');
+          li.append(crea('span', 'punto'));
+          const attesa = crea('div', 'attesa-giorni');
+          attesa.append(crea('b', '', p.giorniDallUltimaTappa + ' giorni'), ' fa l\'ultima tappa');
+          const tappa = crea('div', 'tappa');
+          tappa.append(crea('div', 'quando', 'Prossima tappa'), crea('div', 'cosa', p.prossima));
+          li.append(attesa, tappa);
+          linea.append(li);
+        }
+        const azioni = $('azioniPercorso');
+        azioni.textContent = '';
+        const vai = (testo, linguetta, classe) => {
+          const b = crea('button', classe, testo);
+          b.type = 'button';
+          b.addEventListener('click', () => vaiA(linguetta));
+          azioni.append(b);
+        };
+        vai(p.primaDellaGazzetta ? 'Prepara il pacchetto anticipato' : 'Apri il pacchetto del giorno zero', 'i-pacchetto', 'primario');
+        if (p.conAttiRegionali) vai('Confronta la mia Regione con le altre', 'i-panoramica', 'secondario');
+      };
+      for (const p of percorsi) {
+        const b = crea('button', 'voce-percorso');
+        b.type = 'button';
+        b.setAttribute('role', 'option');
+        b.dataset.cura = p.chiave;
+        const riga = crea('span', 'gettoni');
+        riga.append(crea('span', 'gettone' + (p.urgente ? ' urgente' : ' gazzetta'), p.urgente ? 'Parti ora' : 'In Gazzetta'),
+                    crea('span', 'gettone', p.primaDellaGazzetta ? 'Prima della Gazzetta' : p.conAttiRegionali ? 'Riusa gli atti delle altre Regioni' : 'Nessun atto regionale da riusare'));
+        b.append(riga, crea('strong', '', p.principioAttivo), crea('span', '', p.indicazione),
+                 crea('small', '', `Ultima tappa ${p.giorniDallUltimaTappa} giorni fa · ${p.tappe.length} tappe`));
+        b.addEventListener('click', () => mostraPercorso(p, b));
+        elencoCure.append(b);
+      }
+      if (percorsi.length) mostraPercorso(percorsi[0], elencoCure.firstElementChild);
+    }).catch(() => {});
+
+    // ---------- Avviso in Gazzetta Ufficiale ----------
+    // Il server legge i numeri della Gazzetta degli ultimi 30 giorni e cerca, negli avvisi AIFA,
+    // il nome commerciale delle cure non ancora pubblicate. La determina resta da allegare a mano.
+    let gazzetta = null;          // ultimo esito del controllo
+    let controlloInCorso = false;
+    const avvisiPer = chiave => gazzetta?.trovati?.filter(t => t.cura === chiave) ?? [];
+    async function controllaGazzetta(forza) {
+      controlloInCorso = true;
+      aggiornaGazzetta();
+      try { gazzetta = await chiama('/api/access/gazzetta' + (forza ? '?forza=true' : '')); }
+      catch (errore) { gazzetta = { ...(gazzetta ?? {}), errore: errore.message }; }
+      finally { controlloInCorso = false; }
+      aggiornaGazzetta();
+    }
+    function aggiornaGazzetta() {
+      // Etichetta nell'elenco "Cure in percorso".
+      for (const voce of document.querySelectorAll('#elencoPercorsi .voce-percorso')) {
+        voce.querySelector('.gettone.avviso')?.remove();
+        if (avvisiPer(voce.dataset.cura).length) voce.querySelector('.gettoni').prepend(crea('span', 'gettone urgente avviso', 'Avviso in Gazzetta'));
+      }
+      aggiornaPanoramica();
+
+      const p = curaAttuale();
+      const stato = $('statoGazzetta');
+      stato.textContent = '';
+      // Cura già pubblicata: la Gazzetta c'è già, non c'è nulla da cercare.
+      const giaPubblicata = !!p && !p.primaDellaGazzetta && !!p.inGazzetta;
+      $('bloccoGazzetta').hidden = !p || (!p.primaDellaGazzetta && !giaPubblicata);
+      $('controllaGazzetta').hidden = giaPubblicata;
+      $('notaGazzetta').hidden = giaPubblicata;
+      $('titoloGazzetta').textContent = giaPubblicata ? 'La pubblicazione in Gazzetta Ufficiale' : "L'avviso in Gazzetta Ufficiale";
+      if (giaPubblicata) { stato.append(pubblicazioneDi(p)); return; }
+      if (!p?.primaDellaGazzetta) return;
+      $('controllaGazzetta').disabled = controlloInCorso;
+      const nome = p.nomeCommerciale ? `${p.nomeCommerciale} (${p.principioAttivo})` : p.principioAttivo;
+      if (controlloInCorso) { stato.append(crea('p', 'attesa', 'Controllo la Gazzetta Ufficiale… (la prima volta serve qualche secondo)')); return; }
+      if (!gazzetta) return;
+      const avvisi = avvisiPer(p.chiave);
+      if (avvisi.length) {
+        const box = crea('div', 'risposta');
+        box.style.margin = '0 0 12px';
+        box.append(crea('strong', '', `È uscito l'avviso in Gazzetta per ${nome}`));
+        for (const a of avvisi) {
+          box.append(crea('p', '', `Gazzetta Ufficiale n. ${a.numeroGazzetta} ${conElisione('del', a.dataGazzetta)}: ${a.determina}` +
+                                   (a.oggetto ? `, «${a.oggetto}»` : '') + `. Vale ${conElisione('dal', a.validoDal)}.`));
+          const link = collegamento("Apri l'avviso in Gazzetta", a.url);
+          box.append(link);
+        }
+        box.append(crea('p', '', `Ora allega qui sotto il PDF della determina: si trova sul portale TrovaNormeFarmaco di AIFA, cercando ${avvisi[0].determina.split(' del')[0]}.`));
+        stato.append(box);
+      } else if (gazzetta.errore) {
+        const box = crea('div', 'risposta vuota');
+        box.style.margin = '0 0 12px';
+        box.append(crea('p', '', gazzetta.errore));
+        stato.append(box);
+      } else if (!gazzetta.numeriLetti) {
+        stato.append(crea('p', '', 'Non ho trovato numeri della Gazzetta da leggere: riprova più tardi, oppure allega la determina a mano.'));
+      } else {
+        const ora = new Date(gazzetta.controllatoIl).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        stato.append(crea('p', '', `Nessun avviso per ${nome} nei ${gazzetta.numeriLetti} numeri della Gazzetta ` +
+          `${conElisione('dal', gazzetta.dal)} al ${dataIt(gazzetta.al)}. Ultimo controllo: oggi alle ${ora}.`));
+      }
+    }
+    // Numero e data della Gazzetta e determina di una cura già pubblicata.
+    // Prima di aprile 2025 la determina usciva per esteso in Gazzetta; dopo, in Gazzetta esce solo l'avviso.
+    function pubblicazioneDi(p) {
+      const g = p.inGazzetta;
+      const box = crea('div', 'risposta');
+      box.style.margin = '0 0 12px';
+      box.append(crea('strong', '', `${p.principioAttivo}: ${g.soloAvviso ? 'avviso in Gazzetta Ufficiale' : 'già in Gazzetta Ufficiale'}`),
+        crea('p', '', `Gazzetta Ufficiale n. ${g.numeroGazzetta} ${conElisione('del', g.dataGazzetta)}: ${g.determina} ${conElisione('del', g.dataDetermina)}. ` +
+                      `Rimborsata ${conElisione('dal', p.validoDal)}.`),
+        crea('p', '', g.soloAvviso
+          ? 'La determina è pubblicata sul portale TrovaNormeFarmaco di AIFA; in Gazzetta è uscito l\'avviso. È già caricata qui sotto.'
+          : 'La determina è uscita per esteso in Gazzetta, come si faceva prima di aprile 2025: è già caricata qui sotto.'),
+        collegamento(g.soloAvviso ? "Apri l'avviso in Gazzetta" : 'Apri la Gazzetta Ufficiale', g.url));
+      return box;
+    }
+    $('controllaGazzetta').addEventListener('click', () => controllaGazzetta(true));
+    percorsiPronti.then(() => controllaGazzetta(false));
+
+    // ---------- Pacchetto del giorno zero ----------
+    // Le tappe dell'iter, in ordine. Ogni passo della Regione appartiene a una tappa (campo "vai");
+    // i passi senza tappa si fanno fuori da Cursus.
+    const TAPPE = [
+      { vai: 'dati', linguetta: 'l-dati', num: '1', nome: 'Controlla i dati' },
+      { vai: 'scheda', linguetta: 'l-scheda', num: '2', nome: 'Scheda per il prontuario' },
+      { vai: 'nota', linguetta: 'l-nota', num: '3', nome: 'Nota della Regione' },
+      { vai: 'pazienti', linguetta: 'l-pazienti', num: '4', nome: 'Spiegazione per i pazienti' },
+      { vai: null, linguetta: null, num: '', nome: 'Fuori da Cursus' }
+    ];
+    // Se il pacchetto non è ancora pronto, la tappa chiesta si apre appena lo è.
+    let tappaRichiesta = null;
+    function apriTappa(linguetta) {
+      tappaRichiesta = linguetta;
+      scegli($('i-pacchetto'));
+      window.scrollTo({ top: 0 });
+      if (!$('risultato').hidden) { scegli($(linguetta)); tappaRichiesta = null; }
+    }
+    // Una voce di menu (i-…) oppure una tappa del pacchetto (l-…).
+    function vaiA(id) {
+      if (id.startsWith('l-')) apriTappa(id);
+      else { scegli($(id)); window.scrollTo({ top: 0 }); }
+    }
+    // A sinistra si evidenzia il gruppo di passi della tappa aperta a destra.
+    function evidenziaTappa() {
+      const aperta = document.querySelector('#destinatari [aria-selected="true"]')?.id;
+      for (const g of document.querySelectorAll('.tappa-todo')) g.classList.toggle('attiva', g.dataset.linguetta === aperta);
+    }
+    function elenco(id, voci) {
+      const ul = $(id);
+      ul.textContent = '';
+      for (const v of voci) ul.append(crea('li', v.startsWith('PRIORITÀ') ? 'priorita' : '', v));
+    }
+    // L'operatore allega la determina a mano (PDF o testo): il testo non si modifica, si legge e basta.
+    $('allegato').addEventListener('change', async evento => {
+      const file = evento.target.files[0];
+      evento.target.value = '';
+      const p = curaAttuale();
+      if (!file || !p) return;
+      $('statoAllegato').textContent = 'Leggo il file…';
+      try {
+        const corpo = new FormData();
+        corpo.append('file', file);
+        const letto = await chiama('/api/access/allega', { method: 'POST', body: corpo });
+        allegata = { cura: p.chiave, nome: letto.nome, testo: letto.testo };
+        $('statoAllegato').textContent = `Allegata: ${letto.nome}.`;
+        aggiornaFonte();
+        pacchettoDi = null;
+        await preparaPacchetto();
+      } catch (errore) { $('statoAllegato').textContent = errore.message; }
+    });
+
+    function mostra(s) {
+      const d = s.dati;
+      $('nomeFarmaco').textContent = (s.anticipato ? 'Le carte anticipate per: ' : 'Le carte pronte per: ') + (d.farmaco === d.principioAttivo ? d.farmaco : `${d.farmaco} (${d.principioAttivo})`);
+      $('bloccoConfermare').hidden = !s.anticipato;
+      $('daConfermare').textContent = '';
+      for (const v of s.daConfermare ?? []) $('daConfermare').append(crea('li', '', v));
+      $('fonte').textContent = s.fonte === 'ai' ? "scritto dall'AI" : 'AI non disponibile: testo standard';
+      $('semplice').value = d.inParoleSemplici;
+      ultimaScheda = s;
+      $('statoPubblicazione').textContent = '';
+      mostraAzioni(s.azioni ?? []);
+      $('bozza').textContent = s.bozzaProntuario;
+      const siNo = v => v ? 'Sì' : 'No';
+      const righe = [
+        ['Principio attivo', d.principioAttivo], ['Indicazione', d.indicazione], ['Classe di rimborso', d.classeRimborso],
+        ['Ricetta', d.regimeFornitura], ['Chi prescrive', d.chiPrescrive], ['Nota AIFA', s.notaAifa ?? 'Nessuna'], ['PHT', siNo(s.pht)],
+        ['Registro AIFA', siNo(s.registroAifa)],
+        ['Piano terapeutico', siNo(s.pianoTerapeutico) + (s.durataPiano ? ' (' + s.durataPiano + ')' : '')],
+        ['Innovativo', siNo(s.innovativo)], ['Criteri', d.criteri.join('; ') || 'Non elencati nella determina']
+      ];
+      $('dati').textContent = '';
+      for (const [nome, valore] of righe) $('dati').append(crea('dt', '', nome), crea('dd', '', valore));
+      scegli($(tappaRichiesta ?? 'l-dati'));
+      tappaRichiesta = null;
+      $('risultato').hidden = false;
+    }
+
+    // I passi della Regione: caselle vere, salvate su questo computer per Regione e cura,
+    // raggruppate per tappa nello stesso ordine delle linguette a destra.
+    const TIPI = { documento: 'Documento già pronto', decisione: 'Decisione della Regione', esterno: 'Si fa fuori da Cursus' };
+    // La pubblicazione per i pazienti è salvata sul server: quel passo risulta fatto anche dopo aver ricaricato.
+    const pubblicataQui = () => !!ultimaScheda &&
+      pubblicati.some(x => x.farmaco === ultimaScheda.dati.principioAttivo && x.regione === $('regioneRiuso').value);
+    function mostraAzioni(azioni) {
+      const chiave = 'cursus-passi-' + $('regioneRiuso').value + '-' + curaRegione;
+      let fatte = {};
+      try { fatte = JSON.parse(localStorage.getItem(chiave) ?? '{}'); } catch { /* archivio del browser non disponibile */ }
+      if (pubblicataQui()) fatte.pazienti = true;
+      // Caso reale: i passi già coperti da un atto pubblico di questa Regione risultano fatti, con il link all'atto.
+      const giaFatti = {};
+      if (caso && curaRegione === caso.principioAttivo)
+        for (const atto of caso.regioni.filter(r => r.regione === $('regioneRiuso').value))
+          for (const k of atto.fatti) { giaFatti[k] = atto; fatte[k] = true; }
+      const contenitore = $('azioniRegione');
+      contenitore.textContent = '';
+      const conta = () => {
+        const n = azioni.filter(a => fatte[a.chiave]).length;
+        $('progressoAzioni').textContent = `${n} di ${azioni.length} passi fatti. Spunta ogni passo quando la Regione l'ha completato.`;
+      };
+      let indice = 0;
+      for (const tappa of TAPPE) {
+        const passi = azioni.filter(a => (a.vai ?? null) === tappa.vai);
+        if (!passi.length) continue;
+        const gruppo = crea('div', 'tappa-todo');
+        if (tappa.linguetta) gruppo.dataset.linguetta = tappa.linguetta;
+        const testa = crea('div', 'testa-tappa');
+        if (tappa.num) testa.append(crea('span', 'num', tappa.num));
+        testa.append(crea('strong', '', tappa.nome));
+        if (tappa.linguetta) {
+          const apri = crea('button', '', 'Apri');
+          apri.type = 'button';
+          apri.setAttribute('aria-label', 'Apri la tappa: ' + tappa.nome);
+          apri.addEventListener('click', () => scegli($(tappa.linguetta)));
+          testa.append(apri);
+        }
+        const lista = crea('ol', 'azioni-regione');
+        for (const a of passi) {
+          const li = crea('li', fatte[a.chiave] ? 'fatto' : '');
+          const casella = crea('input');
+          casella.type = 'checkbox';
+          casella.id = 'passo-' + indice++;
+          casella.checked = !!fatte[a.chiave];
+          const titolo = crea('label', '', a.titolo);
+          titolo.htmlFor = casella.id;
+          casella.addEventListener('change', () => {
+            fatte[a.chiave] = casella.checked;
+            li.classList.toggle('fatto', casella.checked);
+            try { localStorage.setItem(chiave, JSON.stringify(fatte)); } catch { /* vale solo per questa sessione */ }
+            conta();
+          });
+          const dettagli = crea('div', 'dettagli');
+          const piede = crea('div', 'piede-azione');
+          piede.append(crea('span', 'gettone ' + a.tipo, TIPI[a.tipo] ?? a.tipo));
+          dettagli.append(crea('p', '', a.spiegazione));
+          if (giaFatti[a.chiave]) {
+            const atto = giaFatti[a.chiave];
+            const gia = crea('p', 'gia-fatto', `Già fatto dalla Regione ${atto.regione}, atto del ${dataIt(atto.data)}: `);
+            gia.append(collegamento(atto.atto, atto.url));
+            dettagli.append(gia);
+          }
+          dettagli.append(piede);
+          li.append(casella, titolo, dettagli);
+          lista.append(li);
+        }
+        gruppo.append(testa, lista);
+        contenitore.append(gruppo);
+      }
+      conta();
+      evidenziaTappa();
+    }
+
+    // ---------- Dal lato Regione al lato paziente ----------
+    let ultimaScheda = null;
+    // La scheda pubblicata compare al paziente solo sulla cura a cui si riferisce.
+    let pubblicati = [];
+    $('soloReale').before($('pubblicato'));
+    function aggiornaPubblicato() {
+      const cura = percorsi.find(p => p.chiave === curaScelta);
+      // Il paziente vede ciò che ha pubblicato la sua Regione; senza accesso, la prima pubblicazione su quella cura.
+      const perCura = pubblicati.filter(x => cura && x.farmaco === cura.principioAttivo);
+      const pubblicato = paziente ? perCura.find(x => x.regione === paziente.regione) : perCura[0];
+      $('pubblicato').hidden = !pubblicato;
+      if (!pubblicato) return;
+      $('chiPubblica').textContent = `Pubblicato dalla Regione ${pubblicato.regione ?? ''} il ${new Date(pubblicato.quando).toLocaleDateString('it-IT')}`;
+      $('titoloPubblicato').textContent = `${pubblicato.farmaco}: la cura in parole semplici`;
+      $('testoPubblicato').textContent = pubblicato.inParoleSemplici;
+      elenco('passiPubblicati', pubblicato.daPreparare ?? []);
+    }
+    async function mostraPubblicato() {
+      const risposta = await fetch('/api/access/pubblicato');
+      pubblicati = risposta.ok ? await risposta.json() : [];
+      aggiornaPubblicato();
+    }
+    $('pubblica').addEventListener('click', async () => {
+      if (!ultimaScheda) return;
+      try {
+        await invia('/api/access/pubblica', { farmaco: ultimaScheda.dati.principioAttivo, inParoleSemplici: $('semplice').value.trim(),
+                                              daPreparare: ultimaScheda.daPreparare, regione: $('regioneRiuso').value });
+        $('statoPubblicazione').textContent = 'Pubblicato. I pazienti lo trovano nella loro area, in «Dov\'è la mia cura».';
+        await mostraPubblicato();
+        aggiornaPanoramica();
+        mostraAzioni(ultimaScheda.azioni ?? []);
+      } catch (errore) { alert(errore.message); }
+    });
+    mostraPubblicato();
+
+    // ---------- Nota della Regione ----------
+    $('moduloRiuso').addEventListener('submit', async e => {
+      e.preventDefault();
+      $('attesaRiuso').hidden = false; $('risultatoRiuso').hidden = true; $('adatta').disabled = true;
+      try {
+        const origine = document.querySelector('input[name="origine"]:checked').value;
+        const cura = curaAttuale();
+        const haAllegato = !!allegata && allegata.cura === curaRegione;
+        const prima = !!cura?.primaDellaGazzetta && !haAllegato;   // con la determina allegata la nota non è più anticipata
+        const a = await invia('/api/access/bozza', { regione: $('regioneRiuso').value, origine, anagrafica: leggiAnagrafica(),
+                                                    cura: curaRegione, determina: haAllegato ? allegata.testo : null });
+        $('titoloRiuso').textContent = `${cura?.principioAttivo ?? 'Bozza'} · ${a.regione}: ` +
+          (prima ? "nota pronta prima dell'avviso in Gazzetta" : origine === 'schema' ? 'nota creata da zero' : "nota ricavata dall'atto della Lombardia");
+        $('bloccoAttesa').hidden = !(a.inAttesa?.length);
+        $('inAttesa').textContent = '';
+        for (const v of a.inAttesa ?? []) $('inAttesa').append(crea('li', '', v.replace(': si completa alla pubblicazione', '')));
+        $('attoAdattato').textContent = a.testo;
+        $('daDecidere').textContent = '';
+        for (const v of a.daDecidere) $('daDecidere').append(crea('li', '', v));
+        if (a.daDecidere.length === 0) $('daDecidere').append(crea('li', '', 'Nulla: la bozza è completa, da rileggere e firmare.'));
+        $('numeriBozza').textContent = '';
+        $('numeriBozza').append(numero(a.campiAnagrafica, "campi compilati dall'anagrafica della Regione"),
+                                numero(a.daDecidere.length, 'decisioni rimaste alla Regione'));
+        $('fonteRiuso').textContent = prima
+          ? "I dati del farmaco vengono dall'esito del consiglio di amministrazione di AIFA: vanno confermati sulla determina, quando sarà pubblicata."
+          : origine === 'schema'
+          ? "I dati del farmaco sono quelli letti nella determina (vedi «Pacchetto del giorno zero»): vanno riletti prima della firma."
+          : "I dati del farmaco e della determina sono identici all'atto d'origine. Le parti proprie della Lombardia sono state marcate a mano per questo atto: il modello AI che gira su questo computer non le individua ancora in modo affidabile.";
+        $('risultatoRiuso').hidden = false;
+        segnaPronto('nota');
+      } catch (errore) { alert(errore.message); }
+      finally { $('attesaRiuso').hidden = true; $('adatta').disabled = false; }
+    });
+
+    // ---------- Avvio ----------
+    // Collegamenti diretti: ?parte=dove|intanto|panoramica|pacchetto|nota, ?paziente=anna, ?regioneEnte=Lazio, ?malattia=…, ?reale=1, ?bozza=schema|atto
+    (async () => {
+      const parametri = new URLSearchParams(location.search);
+      if (parametri.get('parte') === 'nota') tappaRichiesta = 'l-nota';
+      const parte = $('i-' + (parametri.get('parte') === 'nota' ? 'pacchetto' : parametri.get('parte')));
+      let area = parametri.get('area');
+      if (parte) area = parte.closest('#menuRegione') ? 'regione' : 'paziente';
+      if (!area) { try { area = sessionStorage.getItem('cursus-area'); } catch { /* nessuna area salvata */ } }
+      impostaArea(area === 'regione' ? 'regione' : 'paziente', parte);
+
+      if (parametri.has('regioneEnte')) $('regioneRiuso').value = parametri.get('regioneEnte');
+      await entraComeRegione();
+      await pazientiPronti;
+      // Si parte già dentro: Luca dal lato paziente, la Regione Lazio dall'altro.
+      $('paziente').value = parametri.get('paziente') ?? 'luca';
+      $('paziente').dispatchEvent(new Event('change'));
+      if (parametri.has('regione')) { $('regione').value = parametri.get('regione'); $('regione').dispatchEvent(new Event('change')); }
+      await malattiePronte;
+      if (parametri.has('malattia')) {
+        await new Promise(r => setTimeout(r, 200));
+        $('malattia').value = parametri.get('malattia');
+        $('cercaStudi').click();
+        if (parametri.has('medico')) setTimeout(() => [...document.querySelectorAll('.studio button')].find(b => b.textContent === 'Scheda medico')?.click(), 3000);
+        if (parametri.has('regioneStudi')) setTimeout(() => { regioneScelta = parametri.get('regioneStudi'); aggiornaFiltro(); }, 3000);
+      }
+      if (parametri.has('curaPaziente')) { await percorsiPronti; document.querySelector(`[data-cura-paziente="${CSS.escape(parametri.get('curaPaziente'))}"]`)?.click(); }
+      if (parametri.has('cura')) { await percorsiPronti; document.querySelector(`[data-cura="${CSS.escape(parametri.get('cura'))}"]`)?.click(); }
+      if (parametri.has('bozza')) {
+        document.querySelector(`input[name="origine"][value="${parametri.get('bozza') === 'atto' ? 'atto' : 'schema'}"]`).checked = true;
+        $('adatta').click();
+      }
+    })();
+  </script>
+  <script src="/info.js"></script>
+</body>
+</html>
