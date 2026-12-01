@@ -190,6 +190,48 @@ Le guide dettagliate su frontend, backend, dati ed endpoint sono:
 - [GUIDA_CURSUS_ACCESS.md](wwwroot/GUIDA_CURSUS_ACCESS.md)
 - [GUIDA_CURSUS_VERIFY.md](wwwroot/GUIDA_CURSUS_VERIFY.md)
 
+## Fonti dei dati
+
+Cursus usa solo fonti pubbliche. Nessun dato, testo o immagine viene dagli
+organizzatori dell'evento.
+
+### Servizi interrogati dall'app
+
+| Fonte | Come la usa | Indirizzo |
+|---|---|---|
+| [ClinicalTrials.gov](https://clinicaltrials.gov), API v2 (U.S. National Library of Medicine) | cerca gli studi clinici in reclutamento in Italia per la malattia scelta (`filter.overallStatus=RECRUITING`, `query.locn=Italy`, `query.cond=<malattia in inglese>`, fino a 40 risultati). L'ultima risposta resta in `Data/cache-studi/` per l'uso senza rete | `https://clinicaltrials.gov/api/v2/studies`; scheda di uno studio: `https://clinicaltrials.gov/study/<codice NCT>` |
+| [Gazzetta Ufficiale](https://www.gazzettaufficiale.it), Serie Generale | non ha un'API: l'app legge le pagine pubbliche dei numeri degli ultimi 30 giorni e cerca gli avvisi AIFA con il nome delle cure in attesa di pubblicazione | `https://www.gazzettaufficiale.it` |
+| Ollama, sul computer | modello AI locale; nessun testo viene inviato a servizi esterni | `http://localhost:11434` |
+
+### Dati raccolti dal team
+
+Ogni dato ha nel file il link alla pagina da cui viene. Situazione al 30 novembre 2026.
+
+| Fonte | Cosa | Dove nel progetto |
+|---|---|---|
+| [EMA](https://www.ema.europa.eu), schede EPAR | parere del CHMP e autorizzazione europea di tirzepatide, depemokimab, elinzanetant e zanidatamab | `Data/percorsi.json`, `Data/caso-reale.json` |
+| [AIFA](https://www.aifa.gov.it) | esiti del consiglio di amministrazione (18/11/2026) e della commissione scientifico-economica, comunicati, determina sullo zanidatamab, attivazione della prescrizione informatizzata (Nota 100), registri di monitoraggio | `Data/percorsi.json`, `Data/caso-reale.json` |
+| [Gazzetta Ufficiale](https://www.gazzettaufficiale.it) | determina AIFA n. 223/2025 sulla tirzepatide (GU n. 44 del 22/02/2025) e avvisi AIFA | `Data/determine/`, `Data/caso-reale.json` |
+| Siti istituzionali e bollettini di 8 Regioni: Lombardia, Puglia, Veneto, Sicilia, Sardegna, Lazio, Emilia-Romagna, Calabria | atti regionali sulla tirzepatide (note, decreti, gare, aggiornamenti del prontuario) | `Data/caso-reale.json` |
+| ISTAT, elaborazione openpolis (CC BY) | confini delle Regioni per la cartina | `wwwroot/italia.json` |
+
+Nella determina il nome commerciale e l'azienda sono sostituiti dal principio
+attivo e da "[azienda titolare]"; il resto è il testo pubblicato.
+
+### Fonti citate nella presentazione
+
+- [art. 10 DL 158/2012](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-09-13;158~art10) (Normattiva)
+- [Indagine sui prontuari terapeutici regionali, GRHTA 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10949060/)
+- [Osservatorio Regional Access 2026](https://www.lapresse.it/salute/sanita/2026/06/23/farmaci-attese-fino-a-4-volte-piu-lunghe-tra-una-regione-e-laltra/) (LaPresse)
+
+### Dati simulati
+
+Sono inventati: i pazienti e le loro cartelle (`Data/pazienti.json`), le
+anagrafiche regionali (`Data/anagrafiche.json`), l'elenco delle farmacie
+autorizzate (`Data/registro.json`) e i siti `*.example` in `wwwroot/sim/`.
+Nel prodotto, Verify userebbe l'elenco ufficiale del Ministero della Salute
+delle farmacie autorizzate alla vendita online.
+
 ## Licenze
 
 Progetto realizzato per un hackathon con finalità esclusivamente non commerciali.
@@ -212,7 +254,7 @@ Restano soggetti alle proprie licenze e ai propri termini d'uso.
 | [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | modello AI locale (non incluso); le risposte registrate in `Data/risposte-ai/` sono generate da questo modello | Apache 2.0 |
 | [ClinicalTrials.gov](https://clinicaltrials.gov) (API v2) | dati degli studi clinici, copia in `Data/cache-studi/` | dati pubblici della U.S. National Library of Medicine, secondo i [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) del sito |
 | Confini regionali in `wwwroot/italia.json` | cartina delle Regioni | ISTAT, elaborazione openpolis, CC BY |
-| Atti di EMA, Commissione europea, AIFA, Gazzetta Ufficiale e Regioni | date e testi delle cure di esempio, `Data/determine/` | atti pubblici, citati con la loro fonte |
+| Atti di EMA, AIFA, Gazzetta Ufficiale e Regioni | date e testi delle cure di esempio | atti pubblici, citati con la loro fonte (vedi [Fonti dei dati](#fonti-dei-dati)) |
 
 I nomi delle farmacie, dei siti `*.example`, dei pazienti e delle anagrafiche
 regionali sono inventati. Non sono stati usati dati, testi o immagini forniti
