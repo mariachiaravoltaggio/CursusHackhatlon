@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elenco farmacie autorizzate (simulato)</title>
+  <link rel="stylesheet" href="/sim/sim.css">
+  <style>
+    .scheda { border: 2px solid #2f6b3f; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    .scheda.evidenza { background: #eaf5ec; }
+    .scheda h2 { margin: 0 0 8px; }
+    .scheda p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="avviso-demo">Elenco simulato per la demo: non è l'elenco ufficiale del Ministero della Salute. <a href="/index.html">Torna a Cursus Verify</a></div>
+  <header><h1>Elenco delle farmacie autorizzate alla vendita online</h1></header>
+  <main id="elenco"><p>Caricamento…</p></main>
+  <script>
+    const cercato = new URLSearchParams(location.search).get('dominio');
+    fetch('/api/registro').then(r => r.json()).then(farmacie => {
+      const main = document.getElementById('elenco');
+      main.textContent = '';
+      for (const f of farmacie) {
+        const div = document.createElement('div');
+        div.className = 'scheda' + (f.dominio === cercato ? ' evidenza' : '');
+        const h2 = document.createElement('h2');
+        h2.textContent = f.nome;
+        div.append(h2);
+        for (const riga of ['Sito autorizzato: ' + f.dominio, 'Comune: ' + f.comune, 'Codice: ' + f.codice]) {
+          const p = document.createElement('p');
+          p.textContent = riga;
+          div.append(p);
+        }
+        main.append(div);
+      }
+    });
+  </script>
+</body>
+</html>
