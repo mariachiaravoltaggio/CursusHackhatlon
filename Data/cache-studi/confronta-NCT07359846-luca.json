@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 12 e 80 anni",
+      "inCartella": "Et\u00E0: 46 anni"
+    },
+    {
+      "requisito": "Diagnosi di asma documentata per pi\u00F9 di 12 mesi",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "Terapia con corticosteroide inalatorio ad alte dosi per almeno 12 mesi e almeno un altro farmaco controller per almeno 3 mesi, senza cambiamenti nei farmaci per almeno 3 mesi",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "Almeno due acutizzazioni di asma richiedenti cortisone per bocca nei 12 mesi precedenti",
+      "inCartella": "Due riacutizzazioni nell\u0027ultimo anno, trattate con cortisone per bocca"
+    },
+    {
+      "requisito": "FEV1 pre-BD \u003C 80% predetto",
+      "inCartella": null
+    },
+    {
+      "requisito": "Risposta positiva al test di risposta al SABA (aumento \u226512% e \u2265200 mL in FEV1 entro 60 minuti)",
+      "inCartella": null
+    }
+  ]
+}

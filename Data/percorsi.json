@@ -1,0 +1,117 @@
+[
+  {
+    "chiave": "depemokimab",
+    "nomeCommerciale": "Exdensur",
+    "principioAttivo": "depemokimab",
+    "malattia": "asma-severo",
+    "indicazione": "Asma severo con eosinofili alti, non controllato dalle terapie inalatorie; rinosinusite cronica severa con poliposi nasale",
+    "stato": "Rimborso approvato da AIFA: si attende l'avviso in Gazzetta",
+    "azione": "Parti ora. Il rimborso è approvato: prepara il pacchetto e la nota prima dell'avviso in Gazzetta, così il primo giorno utile è tutto pronto.",
+    "perIlPaziente": "AIFA ha approvato il rimborso il 18 novembre 2026. Non è ancora attivo: lo sarà dal giorno dopo l'avviso in Gazzetta Ufficiale, atteso nelle prossime settimane. Poi tocca alla tua Regione.",
+    "urgente": true,
+    "prossima": "Determina di rimborso e avviso in Gazzetta Ufficiale. Negli ultimi casi sono arrivati da 3 a 8 settimane dopo il via libera.",
+    "tappe": [
+      { "data": "2025-12-11", "evento": "Parere positivo dell'EMA (CHMP)", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/exdensur" },
+      { "data": "2026-02-12", "evento": "Autorizzazione della Commissione europea", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/exdensur" },
+      { "data": "2026-06-10", "evento": "In commercio senza rimborso, in attesa della valutazione (determina n. 693/2026 del 26 maggio 2026)", "fase": "AIFA", "fonte": "Gazzetta Ufficiale n. 132", "url": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.dataPubblicazioneGazzetta=2026-06-10&atto.codiceRedazionale=26A02782&tipoSerie=serie_generale&tipoVigenza=originario" },
+      { "data": "2026-07-24", "evento": "Prima valutazione della Commissione scientifica ed economica (riunione del 20-24 luglio)", "fase": "AIFA", "fonte": "Esiti AIFA", "url": "https://www.aifa.gov.it/documents/20142/3884801/Esiti_CSE_20-24_luglio_2026_UPR.pdf" },
+      { "data": "2026-10-16", "evento": "Parere della Commissione scientifica ed economica (riunione del 12-16 ottobre)", "fase": "AIFA", "fonte": "Esiti AIFA", "url": "https://www.aifa.gov.it/documents/20142/4145120/Esisti_CSE_12-16_ottobre_2026_UPR.pdf" },
+      { "data": "2026-11-18", "evento": "Il consiglio di amministrazione di AIFA approva il rimborso", "fase": "AIFA", "fonte": "AIFA", "url": "https://www.aifa.gov.it/-/cda-aifa-18novembre2026-approva-nuove-rimborsabilita" }
+    ],
+    "anticipazione": {
+      "indicazioneTesto": "Trattamento di mantenimento aggiuntivo per l'asma severo con infiammazione di tipo 2 caratterizzata dalla presenza di eosinofili nel sangue, negli adulti e negli adolescenti di età pari o superiore a 12 anni che non sono adeguatamente controllati nonostante le alte dosi di corticosteroidi per via inalatoria più un altro medicinale per il controllo dell'asma. Terapia aggiuntiva a corticosteroidi intranasali per adulti con rinosinusite cronica severa con poliposi nasale per i quali la terapia con corticosteroidi sistemici o la chirurgia non forniscono un controllo adeguato della malattia.",
+      "classe": "A",
+      "pht": true,
+      "regime": "medicinale soggetto a prescrizione medica limitativa (RRL)",
+      "piano": true,
+      "registro": false,
+      "innovativo": false,
+      "nota": null,
+      "prescrittori": "pneumologo, allergologo, immunologo, otorinolaringoiatra (dalla classificazione provvisoria: da confermare nella determina)",
+      "dataCda": "18 novembre 2026",
+      "daConfermare": [
+        "Numero e data della determina di rimborso",
+        "Data dell'avviso in Gazzetta Ufficiale e giorno da cui vale il rimborso",
+        "Contenuto e durata del piano terapeutico",
+        "Specialisti e centri che possono prescrivere",
+        "Eventuale Nota AIFA",
+        "Prezzo e condizioni negoziali"
+      ],
+      "fonteEsito": "Tabella di sintesi del consiglio di amministrazione di AIFA, seduta del 18 novembre 2026",
+      "urlEsito": "https://www.aifa.gov.it/documents/20142/3346516/Tabella_sintesi_nuovi_farmaci_CDA_18.11.2026.pdf"
+    }
+  },
+  {
+    "chiave": "elinzanetant",
+    "nomeCommerciale": "Lynkuet",
+    "principioAttivo": "elinzanetant",
+    "malattia": "tumore-seno",
+    "indicazione": "Vampate di calore e sudorazioni (sintomi vasomotori) da moderate a severe causate dalla terapia ormonale adiuvante del tumore al seno",
+    "stato": "Rimborso approvato da AIFA: si attende l'avviso in Gazzetta",
+    "azione": "Parti ora. Il rimborso è approvato: prepara il pacchetto e la nota prima dell'avviso in Gazzetta.",
+    "perIlPaziente": "AIFA ha approvato il rimborso il 18 novembre 2026. Non è ancora attivo: lo sarà dal giorno dopo l'avviso in Gazzetta Ufficiale, atteso nelle prossime settimane.",
+    "urgente": true,
+    "prossima": "Determina di rimborso e avviso in Gazzetta Ufficiale. Negli ultimi casi sono arrivati da 3 a 8 settimane dopo il via libera.",
+    "tappe": [
+      { "data": "2025-09-18", "evento": "Parere positivo dell'EMA (CHMP)", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lynkuet" },
+      { "data": "2025-11-17", "evento": "Autorizzazione della Commissione europea", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lynkuet" },
+      { "data": "2026-02-24", "evento": "In commercio senza rimborso, in attesa della valutazione (determina n. 129/2026 del 9 febbraio 2026)", "fase": "AIFA", "fonte": "Gazzetta Ufficiale n. 45", "url": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.dataPubblicazioneGazzetta=2026-02-24&atto.codiceRedazionale=26A00854&tipoSerie=serie_generale&tipoVigenza=originario" },
+      { "data": "2026-10-16", "evento": "La Commissione scientifica ed economica invia il dossier al consiglio di amministrazione (riunione del 12-16 ottobre)", "fase": "AIFA", "fonte": "Esiti AIFA", "url": "https://www.aifa.gov.it/documents/20142/4145120/Esisti_CSE_12-16_ottobre_2026_UPR.pdf" },
+      { "data": "2026-11-18", "evento": "Il consiglio di amministrazione di AIFA approva il rimborso", "fase": "AIFA", "fonte": "AIFA", "url": "https://www.aifa.gov.it/-/cda-aifa-18novembre2026-approva-nuove-rimborsabilita" }
+    ],
+    "anticipazione": {
+      "indicazioneTesto": "Trattamento dei sintomi vasomotori (VMS) da moderati a severi causati dalla terapia endocrina adiuvante (AET) correlata al cancro della mammella.",
+      "classe": "A",
+      "pht": true,
+      "regime": "medicinale soggetto a prescrizione medica (RR)",
+      "piano": true,
+      "registro": false,
+      "innovativo": false,
+      "nota": null,
+      "prescrittori": "ginecologo, endocrinologo, oncologo (dalla classificazione provvisoria: da confermare nella determina)",
+      "dataCda": "18 novembre 2026",
+      "daConfermare": [
+        "Numero e data della determina di rimborso",
+        "Data dell'avviso in Gazzetta Ufficiale e giorno da cui vale il rimborso",
+        "Contenuto e durata del piano terapeutico",
+        "Specialisti e centri che possono prescrivere",
+        "Prezzo e condizioni negoziali"
+      ],
+      "fonteEsito": "Tabella di sintesi del consiglio di amministrazione di AIFA, seduta del 18 novembre 2026",
+      "urlEsito": "https://www.aifa.gov.it/documents/20142/3346516/Tabella_sintesi_nuovi_farmaci_CDA_18.11.2026.pdf"
+    }
+  },
+  {
+    "chiave": "zanidatamab",
+    "nomeCommerciale": "Ziihera",
+    "principioAttivo": "zanidatamab",
+    "malattia": "tumore-vie-biliari",
+    "indicazione": "Tumore delle vie biliari HER2-positivo, non operabile o metastatico, già trattato con almeno una terapia",
+    "stato": "Rimborsato dal 19 novembre 2026: tocca alle Regioni",
+    "azione": "Parti ora. Il rimborso è attivo dal 19 novembre 2026: la Regione deve indicare i centri che possono usarlo e abilitarli al registro AIFA.",
+    "perIlPaziente": "È rimborsato dal Servizio sanitario dal 19 novembre 2026, solo in ospedale. Si usa nei centri indicati dalla tua Regione: chiedi al tuo oncologo.",
+    "urgente": true,
+    "prossima": "La Regione individua i centri che possono usarlo e li comunica con una nota.",
+    "tappe": [
+      { "data": "2025-04-25", "evento": "Parere positivo dell'EMA (CHMP)", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ziihera" },
+      { "data": "2025-06-27", "evento": "Autorizzazione condizionata della Commissione europea", "fase": "Europa", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ziihera" },
+      { "data": "2025-07-18", "evento": "L'azienda presenta ad AIFA la domanda di rimborso", "fase": "Azienda farmaceutica", "fonte": "Determina AIFA (premesse)", "url": "https://www.aifa.gov.it/documents/20142/961234/Determina_Pres-1590-2026_ZIIHERA-zanidatamab.pdf" },
+      { "data": "2025-10-29", "evento": "In commercio senza rimborso, in attesa della valutazione (determina n. 1291/2025 del 9 ottobre 2025)", "fase": "AIFA", "fonte": "Gazzetta Ufficiale n. 252", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=2025-10-29&atto.codiceRedazionale=25A05599&atto.tipoProvvedimento=DETERMINA" },
+      { "data": "2026-07-24", "evento": "Parere della Commissione scientifica ed economica (riunione del 20-24 luglio)", "fase": "AIFA", "fonte": "Esiti AIFA", "url": "https://www.aifa.gov.it/documents/20142/3884801/Esiti_CSE_20-24_luglio_2026_UPR.pdf" },
+      { "data": "2026-09-23", "evento": "Il consiglio di amministrazione di AIFA approva il rimborso (delibera n. 71)", "fase": "AIFA", "fonte": "AIFA", "url": "https://www.aifa.gov.it/documents/20142/3346516/Comunicato_AIFA_32-2026.pdf" },
+      { "data": "2026-11-11", "evento": "Determina AIFA DET PRES 1590/2026", "fase": "AIFA", "fonte": "AIFA", "url": "https://www.aifa.gov.it/documents/20142/961234/Determina_Pres-1590-2026_ZIIHERA-zanidatamab.pdf" },
+      { "data": "2026-11-18", "evento": "Avviso in Gazzetta Ufficiale n. 269: rimborsato dal giorno dopo", "fase": "Gazzetta Ufficiale", "fonte": "Gazzetta Ufficiale", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-11-18&atto.codiceRedazionale=26A06067" }
+    ],
+    "inGazzetta": {
+      "numeroGazzetta": 269,
+      "dataGazzetta": "2026-11-18",
+      "determina": "DET PRES 1590/2026",
+      "dataDetermina": "2026-11-11",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-11-18&atto.codiceRedazionale=26A06067",
+      "soloAvviso": true
+    },
+    "nessunAtto": [
+      { "regione": "Lazio", "verificatoIl": "2026-11-30", "fonte": "archivio «Documentazione farmaci» della Regione Lazio", "url": "https://www.regione.lazio.it/cittadini/salute/documentazione-farmaci" }
+    ]
+  }
+]

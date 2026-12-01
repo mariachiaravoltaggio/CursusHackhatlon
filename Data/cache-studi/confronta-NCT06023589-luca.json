@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Partecipante deve avere un diagnosi medica confermata di asma grave per almeno 6 mesi prima della visita 1",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "Partecipante deve essere in trattamento con dosi giornaliere di corticosteroide inalatorio medio o alto per almeno 3 mesi con dose stabile da almeno 1 mese prima della visita 1",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "Partecipante deve utilizzare almeno un altro farmaco di controllo dell\u0027asma (LABA, antagonista dei leucotrieni, antagonista muscarinico a lunga durata) per almeno 3 mesi con dose stabile da almeno 1 mese prima della visita 1",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "Partecipante deve avere almeno 2 riacutizzazioni gravi dell\u0027asma o 1 riacutizzazione grave che ha richiesto un ricovero entro 12 mesi prima della visita 1",
+      "inCartella": "Due riacutizzazioni nell\u0027ultimo anno, trattate con cortisone per bocca"
+    },
+    {
+      "requisito": "Partecipante deve avere una risposta post-BD (albuterolo) di FEV1 \u2265 10% o documentazione storica di risposta \u2265 10% o altri criteri di controllo dell\u0027asma (es. PC20 \u2264 16 mg/mL, variazione di FEV1 \u2265 12%, ecc.)",
+      "inCartella": "Eosinofili nel sangue all\u0027ultimo esame, due mesi fa: 480 per microlitro (alti)"
+    },
+    {
+      "requisito": "Partecipante deve avere un FEV1 pre-BD \u003E50% e \u226495%PN o FEV1/FVC \u22640.85 alla visita 1 o 2",
+      "inCartella": "Eosinofili nel sangue all\u0027ultimo esame, due mesi fa: 480 per microlitro (alti)"
+    }
+  ]
+}

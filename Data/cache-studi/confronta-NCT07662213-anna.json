@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diagnosi di diabete di tipo 2 per almeno 90 giorni prima dello screening",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Diabete non adeguatamente gestito con solo cambiamenti di stile di vita o su terapia stabile con altri farmaci per la regolazione del glucosio",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Valore di HbA1c compreso tra 7% e 10.5%",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Aumentato rischio di eventi cardiovascolari definito da \u22651 dei seguenti: patologia coronarica documentata, malattia arteriosa periferica, ischemia cerebrovascolare, o insufficienza cardiaca NYHA II-III; o \u22652 fattori di rischio cardiovascolare",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Indice di massa corporea (BMI) \u2265 23 kg/m\u00B2 all\u2019 screening",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Peso corporeo stabile (auto-riferito o documentato) per 90 giorni prima dello screening",
+      "inCartella": "Non ha mai usato insulina"
+    }
+  ]
+}

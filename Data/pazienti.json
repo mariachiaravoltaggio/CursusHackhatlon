@@ -1,0 +1,38 @@
+[
+  {
+    "chiave": "luca",
+    "nome": "Luca M.",
+    "eta": 46,
+    "sesso": "M",
+    "regione": "Lazio",
+    "malattie": [ "asma-severo" ],
+    "cartella": [
+      "Asma diagnosticato nel 2009, classificato come severo dal 2021",
+      "Eosinofili nel sangue all'ultimo esame, due mesi fa: 480 per microlitro (alti)",
+      "Terapia in corso: corticosteroide inalatorio ad alte dosi più broncodilatatore a lunga durata, da 4 anni",
+      "Due riacutizzazioni nell'ultimo anno, trattate con cortisone per bocca",
+      "Non ha mai ricevuto un farmaco biologico",
+      "Non fuma; nessuna poliposi nasale",
+      "Seguito da uno pneumologo ospedaliero",
+      "Non partecipa ad altri studi clinici"
+    ]
+  },
+  {
+    "chiave": "anna",
+    "nome": "Anna R.",
+    "eta": 58,
+    "sesso": "F",
+    "regione": "Basilicata",
+    "malattie": [ "diabete-tipo-2" ],
+    "cartella": [
+      "Diabete di tipo 2 diagnosticato nel 2019",
+      "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni",
+      "Non ha mai usato insulina",
+      "Emoglobina glicata (HbA1c) all'ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)",
+      "Indice di massa corporea: 31",
+      "Pressione alta, in cura con ramipril",
+      "Nessun infarto o ictus; funzione renale normale",
+      "Non partecipa ad altri studi clinici"
+    ]
+  }
+]

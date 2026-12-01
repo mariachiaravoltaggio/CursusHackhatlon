@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 minima di 18 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "BMI \u2265 30 kg/m\u00B2 o BMI tra 25 e 30 kg/m\u00B2 con almeno una comorbidit\u00E0 legata al peso",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Diabete di tipo 2 diagnosticato",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Stabilit\u00E0 del peso per 90 giorni prima della visita di screening (\u00B15% variazione)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Storia di almeno un tentativo fallito di perdita di peso attraverso dieta",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha diagnosi di diabete di tipo 1",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    }
+  ]
+}

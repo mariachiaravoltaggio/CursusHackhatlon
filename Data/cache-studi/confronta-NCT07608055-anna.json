@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 maggiore o uguale a 18 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Non ha diabete al momento della partecipazione",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Sottoposto a pancreatectomia parziale, quasi totale o totale",
+      "inCartella": null
+    },
+    {
+      "requisito": "Disponibilit\u00E0 dei dati clinici e metabolici richiesti",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha dato il consenso informato per la parte prospettica",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    },
+    {
+      "requisito": "Non ha dati mancanti che impediscono l\u2019assessamento",
+      "inCartella": null
+    }
+  ]
+}

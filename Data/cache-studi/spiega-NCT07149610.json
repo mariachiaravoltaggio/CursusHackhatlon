@@ -1,0 +1,13 @@
+{
+  "titolo": "Studio per aiutare le persone con diabete a gestirsi meglio",
+  "cosaStudia": "Vogliono vedere se un'app per smartphone aiuta a controllare meglio il diabete. L'app è personalizzata dal medico e collegata al fascicolo digitale del paziente. Si misura l'emoglobina glicata (HbA1c) prima e dopo.",
+  "perChi": [
+    "Ha il diabete di tipo 2, confermato dal medico.",
+    "È seguito da uno dei 13 centri antidiabete della Regione Marche e vive nelle Marche.",
+    "Ha almeno 18 anni.",
+    "Ha l'emoglobina glicata (HbA1c) sopra il 7% nell'ultimo esame, negli ultimi 3 mesi.",
+    "Non ha cambiato i farmaci per il diabete negli ultimi 6 mesi.",
+    "Ha uno smartphone con internet e parla l'italiano almeno a livello base (A2)."
+  ],
+  "cosaComporta": "Chi partecipa fa visite mediche e 4 controlli (all'inizio e dopo 4, 8 e 12 mesi). Usa l'app per seguire i propri dati, ricevere messaggi e chiedere aiuto al medico. Lo spiega il centro al primo colloquio."
+}

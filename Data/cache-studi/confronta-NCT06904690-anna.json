@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Bassa comprensione delle tecnologie digitali (eHeals \u2264 29)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Nessun problema medico acuto o non trattato",
+      "inCartella": null
+    },
+    {
+      "requisito": "Mini Mental State Examination (MMSE) \u2265 20",
+      "inCartella": null
+    },
+    {
+      "requisito": "Geriatric Depression Scale (GDS) \u003C 2",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha avuto infarto o ictus nei ultimi 6 mesi",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non ha artrite dolorosa, stenosi spinale, amputazione, lesioni piedi dolorose o neuropatia limitante equilibrio e mobilit\u00E0",
+      "inCartella": null
+    }
+  ]
+}

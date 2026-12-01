@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 18 e 85 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Diagnosi di diabete di tipo 2 senza storia di infarto, ictus o altre malattie cardiovascolari severe",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Esame TC a torso valutabile senza stenosi coronarica \u226550%",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Condizioni cliniche stabili: pressione, colesterolo e glicemia controllate nei ultimi 4 settimane",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Trattamento antidiabetico stabile da almeno 6 settimane",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Frazione di eiezione ventricolare sinistro \u226550%",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

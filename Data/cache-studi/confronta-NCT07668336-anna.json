@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2 trattato con dieta, esercizio e metformina e/o insulina basale",
+      "inCartella": null
+    },
+    {
+      "requisito": "HbA1c \u003E 6.5% e \u2264 11.0% al screening",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Peso \u2265 50 kg e BMI \u003E 85esimo percentile",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Diabete di tipo 1",
+      "inCartella": null
+    },
+    {
+      "requisito": "Dopo diagnosi di diabete di tipo 2, storia di disidratazione diabetica o sindrome iperosmolar",
+      "inCartella": null
+    },
+    {
+      "requisito": "Storia di ipoglicemia grave e/o ipoglicemia senza percezione entro 6 mesi prima dello screening",
+      "inCartella": null
+    }
+  ]
+}

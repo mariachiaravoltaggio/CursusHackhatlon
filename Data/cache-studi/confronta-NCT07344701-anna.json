@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Residente nella provincia di Ascoli Piceno",
+      "inCartella": "Regione di residenza: Basilicata"
+    },
+    {
+      "requisito": "Avere 50 anni nel 2026",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Capacit\u00E0 di dare il consenso",
+      "inCartella": null
+    },
+    {
+      "requisito": "Capacit\u00E0 di firmare il consenso informato",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non avere diagnosi di diabete e eventi cardiovascolari majori precedenti",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Non partecipare ad altri studi clinici",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

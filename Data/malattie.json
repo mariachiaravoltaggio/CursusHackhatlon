@@ -1,0 +1,13 @@
+[
+  { "chiave": "asma-severo", "nome": "Asma severo", "inglese": "severe asthma" },
+  { "chiave": "diabete-tipo-2", "nome": "Diabete di tipo 2", "inglese": "type 2 diabetes" },
+  { "chiave": "obesita", "nome": "Obesità", "inglese": "obesity" },
+  { "chiave": "tumore-seno", "nome": "Tumore al seno", "inglese": "breast cancer" },
+  { "chiave": "tumore-polmone", "nome": "Tumore al polmone", "inglese": "lung cancer" },
+  { "chiave": "sclerosi-multipla", "nome": "Sclerosi multipla", "inglese": "multiple sclerosis" },
+  { "chiave": "alzheimer", "nome": "Malattia di Alzheimer", "inglese": "Alzheimer disease" },
+  { "chiave": "scompenso-cardiaco", "nome": "Scompenso cardiaco", "inglese": "heart failure" },
+  { "chiave": "artrite-reumatoide", "nome": "Artrite reumatoide", "inglese": "rheumatoid arthritis" },
+  { "chiave": "psoriasi", "nome": "Psoriasi", "inglese": "psoriasis" },
+  { "chiave": "crohn", "nome": "Malattia di Crohn", "inglese": "Crohn disease" }
+]

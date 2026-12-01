@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Storia di asma persistente, moderato-severo per almeno 12 mesi prima dello screening",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "Almeno una acutizzazione dell\u0027asma richiedente trattamento con cortisone orale per 3 giorni o pi\u00F9 nei 24 mesi precedenti",
+      "inCartella": "Due riacutizzazioni nell\u0027ultimo anno, trattate con cortisone per bocca"
+    },
+    {
+      "requisito": "Almeno 2 valori di FEV1 pre-broncodilatatore \u226530% e \u003C80% del valore previsto, con media \u226530% e \u003C80%",
+      "inCartella": null
+    },
+    {
+      "requisito": "Risposta broncodilatatrice positiva: aumento di FEV1 \u226512% e 200 mL",
+      "inCartella": null
+    },
+    {
+      "requisito": "Trattamento di mantenimento che include una combinazione ICS-LABA a dosi medio-alte per almeno 6 mesi e stabile da almeno 3 mesi",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "ACQ-5 \u22651.5 al momento dello screening",
+      "inCartella": null
+    }
+  ]
+}

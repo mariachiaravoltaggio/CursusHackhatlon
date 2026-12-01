@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Ha firmato il consenso informato",
+      "inCartella": null
+    },
+    {
+      "requisito": "\u00C8 donna, et\u00E0 \u226518 anni, con malattia mitocondriale primaria multi-sistema",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha la mutazione mitocondriale m.3243A\u003EG confermata e percentuale di heteroplasia \u226520% nei globuli bianchi, urine, smear buccale o muscolo scheletrico",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha stanchezza cronica non attribuibile ad altre cause, auto-riferita per almeno 3 mesi e valutata con Neuro-QoL SFv1-F \u003E22",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha la capacit\u00E0 di completare il test 5xSST (5 volte in piedi da seduto) in 30 secondi, con tempo \u226511 secondi",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha trattamenti con altri farmaci (IMP) nei 3 mesi precedenti o pianificati durante lo studio",
+      "inCartella": null
+    }
+  ]
+}

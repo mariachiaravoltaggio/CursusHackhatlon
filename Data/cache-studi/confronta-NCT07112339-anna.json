@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2 diagnosticato da almeno 180 giorni prima dello screening",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "In corso di terapia con un farmaco orale per il diabete (metformina, sulfonyluree, glinide, DPP-4, SGLT2, thiazolidinedione, inibitori dell\u0027alpha-glucosidasi, combinazioni orali, agonisti GLP-1 orali o iniettati, agonisti GIP/GLP-1 iniettati)",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Richiesta di intensificazione con insulina basale, come indicato dall\u0027investigatore",
+      "inCartella": "Non ha mai usato insulina"
+    },
+    {
+      "requisito": "Valore di HbA1c \u22657% misurato nei ultimi 90 giorni prima dello screening",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Non ha mai partecipato a studi clinici precedenti",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    },
+    {
+      "requisito": "Non \u00E8 in gravidanza, non allatta, non intende diventare incinta e non \u00E8 in fase di gestazione o allattamento",
+      "inCartella": "Sesso: donna"
+    }
+  ]
+}

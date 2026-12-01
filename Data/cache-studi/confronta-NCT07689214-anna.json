@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diagnosi di neuropatia periferica di tipo misto",
+      "inCartella": null
+    },
+    {
+      "requisito": "Fornitura di consenso informato firmato e datato",
+      "inCartella": null
+    },
+    {
+      "requisito": "Disponibilit\u00E0 a seguire tutti i procedimenti dello studio e disponibilit\u00E0 per tutta la durata dello studio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Partecipante di sesso maschile o femminile, et\u00E0 compresa tra 18 e 80 anni",
+      "inCartella": "Sesso: donna"
+    },
+    {
+      "requisito": "Capacit\u00E0 di assumere medicinazioni orali",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Trattamento farmacologico stabile nei 3 mesi precedenti l\u0027ingresso nello studio",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    }
+  ]
+}

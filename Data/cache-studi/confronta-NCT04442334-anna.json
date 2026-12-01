@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 18 e oltre anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Sospetto di NAFLD basato su storia di biopsia epatica o su esami radiologici/biologici",
+      "inCartella": null
+    },
+    {
+      "requisito": "Presenza di obesit\u00E0 (BMI \u226525) o circonferenza vita aumentata (etnicamente adattata) e/o diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Presenza di ipertensione (sistolica \u2265130 o diastolica \u226585) o in cura",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Consumo di alcol inferiore a 21/14 unit\u00E0/ settimana nei 6 mesi precedenti",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Assenza di altre patologie croniche del fegato oltre NAFLD",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Compilazione .NET
+bin/
+obj/
+
+# File personali di Visual Studio / VS Code
+.vs/
+*.user
+*.suo
+
+# Impostazioni locali di Claude Code
+.claude/settings.local.json
+
+
+# Versioni pronte da avviare create da pubblica.ps1
+pubblicazione/

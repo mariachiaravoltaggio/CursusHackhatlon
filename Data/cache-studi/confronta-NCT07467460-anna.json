@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Deve avere almeno 2 dei 4 segni cardinali del Parkinson (tremore, rigidit\u00E0, bradicinesia, inizio asimmetrico), uno dei quali deve essere tremore o bradicinesia",
+      "inCartella": null
+    },
+    {
+      "requisito": "Deve mancare la presenza di sintomi atipici come instabilit\u00E0 posturale precoce, episodi di congelamento, declino cognitivo, allucinazioni, movimenti involontari patologici, paresi verticale dell\u0027occhio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Deve mancare cause secondarie di parkinsonismo come lesioni focali, farmaci, sostanze tossiche",
+      "inCartella": null
+    },
+    {
+      "requisito": "Deve avere una risposta documentata a L-dopa o agonisti della dopamina (o mancata prova terapeutica adeguata con L-dopa o agonisti della dopamina)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Deve non avere disturbi psichiatrici preesistenti",
+      "inCartella": null
+    },
+    {
+      "requisito": "Deve non avere altre malattie neurodegenerative come sclerosi multipla, sclerosi laterale amiotrofica, Alzheimer, disturbi neuromuscolari, epilessia",
+      "inCartella": null
+    }
+  ]
+}

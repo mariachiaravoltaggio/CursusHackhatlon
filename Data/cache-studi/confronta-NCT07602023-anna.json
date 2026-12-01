@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 50 e 70 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Indice di massa corporea tra 25 e 30 kg/m\u00B2",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "HbA1c \u22647% per pazienti con diabete di tipo 2",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Firma del modulo di informazione e consenso",
+      "inCartella": null
+    },
+    {
+      "requisito": "Firma del modulo di consenso per il trattamento dei dati",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non \u00E8 in trattamento con insulina",
+      "inCartella": "Non ha mai usato insulina"
+    }
+  ]
+}

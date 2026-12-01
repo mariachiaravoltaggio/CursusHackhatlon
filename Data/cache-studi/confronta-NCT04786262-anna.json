@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 1 con almeno 5 anni di dipendenza dall\u0027insulina",
+      "inCartella": null
+    },
+    {
+      "requisito": "Almeno due episodi di ipoglicemia grave nei 12 mesi precedenti all\u0027ingresso",
+      "inCartella": null
+    },
+    {
+      "requisito": "Trattamento diabetico stabile",
+      "inCartella": null
+    },
+    {
+      "requisito": "Uso continuato di un monitor continuo del glucosio (CGM) per almeno 3 mesi prima dello screening e volont\u00E0 di usarlo durante lo studio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Nessun trapianto di cellule islettarie, trapianto di organi o terapia cellulare precedente",
+      "inCartella": null
+    },
+    {
+      "requisito": "Altri criteri di inclusione/esclusione definiti dal protocollo",
+      "inCartella": null
+    }
+  ]
+}

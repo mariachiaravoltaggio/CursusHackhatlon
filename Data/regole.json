@@ -1,0 +1,20 @@
+{
+  "farmaciConRicetta": [
+    { "chiave": "glp-1", "descrizione": "un farmaco GLP-1 per diabete e obesità" },
+    { "chiave": "glp1", "descrizione": "un farmaco GLP-1 per diabete e obesità" },
+    { "chiave": "antibiotico", "descrizione": "un antibiotico" },
+    { "chiave": "ansiolitico", "descrizione": "un ansiolitico" },
+    { "chiave": "insulina", "descrizione": "un'insulina" }
+  ],
+  "segnaliTruffa": [
+    { "chiave": "senza ricetta", "spiegazione": "Promette un farmaco «senza ricetta»: per i farmaci che la richiedono è vietato." },
+    { "chiave": "senza prescrizione", "spiegazione": "Promette un farmaco «senza prescrizione»: per i farmaci che la richiedono è vietato." },
+    { "chiave": "ultimi pezzi", "spiegazione": "Mette fretta («ultimi pezzi»): una farmacia non vende così." },
+    { "chiave": "solo oggi", "spiegazione": "Mette fretta («solo oggi»): una farmacia non vende così." },
+    { "chiave": "risultati garantiti", "spiegazione": "Promette «risultati garantiti»: nessun farmaco può garantirli." },
+    { "chiave": "criptovalut", "spiegazione": "Chiede di pagare in criptovalute: è un metodo tipico delle truffe." },
+    { "chiave": "ricarica", "spiegazione": "Chiede di pagare con una ricarica: è un metodo tipico delle truffe." },
+    { "chiave": "scrivici in privato", "spiegazione": "Sposta la vendita in chat privata: lì non c'è nessun controllo." },
+    { "chiave": "pacco anonimo", "spiegazione": "Promette un «pacco anonimo»: un venditore regolare non ha nulla da nascondere." }
+  ]
+}

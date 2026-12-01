@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Ha firmato il consenso informato e la dichiarazione di riservatezza",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha pi\u00F9 di 12 anni",
+      "inCartella": "Et\u00E0: 46 anni"
+    },
+    {
+      "requisito": "Ha un diagnosi di asma severo secondo i criteri ERS/ATS",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "\u00C8 in trattamento con corticosteroide inalatorio ad alte dosi e almeno un altro farmaco controller",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "Ha almeno due riacutizzazioni nell\u2019ultimo anno",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha eosinofili alti nel sangue",
+      "inCartella": "Eosinofili nel sangue all\u0027ultimo esame, due mesi fa: 480 per microlitro (alti)"
+    }
+  ]
+}

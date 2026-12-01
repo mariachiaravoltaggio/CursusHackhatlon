@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Obesit\u00E0",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Non incinta o in allattamento",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha apnea del sonno",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha ipertensione primaria con inizio prepuberale",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Non ha malattie autoimmuni, ematologiche o renali gravi",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

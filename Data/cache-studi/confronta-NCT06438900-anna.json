@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 adulta",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Sesso maschile o femminile",
+      "inCartella": "Sesso: donna"
+    },
+    {
+      "requisito": "BMI compatibile con obesit\u00E0",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Diabete di tipo 2 con controllo metabolico adeguato (HbA1c \u003C 7.5%) entro 15 anni dalla diagnosi o con lipodistrofia",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Non avere infarto, ictus o problemi renali",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non avere malattie metaboliche o endocrine, non essere in gravidanza o in fase di gravidanza pianificata",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

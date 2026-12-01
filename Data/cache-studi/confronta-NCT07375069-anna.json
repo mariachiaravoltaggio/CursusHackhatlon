@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 minore di 18 anni",
+      "inCartella": null
+    },
+    {
+      "requisito": "Diagnosi di diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Condizioni cliniche stabili",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Ambiente ambulatoriale",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    },
+    {
+      "requisito": "Capacit\u00E0 di comprendere i procedimenti dello studio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Partecipazione a studi clinici attivi",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

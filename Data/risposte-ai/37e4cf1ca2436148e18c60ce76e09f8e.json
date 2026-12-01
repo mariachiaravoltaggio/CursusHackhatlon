@@ -1,0 +1,6 @@
+{
+  "modello": "qwen3-vl:4b-instruct",
+  "quando": "2026-11-30T21:55:27.0692113+01:00",
+  "domanda": "Linea Perfetta Shop\nSponsorizzato\n\nLa dottoressa Bianchi lo consiglia a tutti i suoi pazienti!\nPenna GLP-1: 12 chili in un mese, senza dieta.\n\nSENZA RICETTA \u00B7 solo oggi -50%\n\nScrivici in privato per o\u2026",
+  "risposta": "{\n  \u0022segnali\u0022: [\n    {\n      \u0022citazione\u0022: \u0022La dottoressa Bianchi lo consiglia a tutti i suoi pazienti!\u0022,\n      \u0022categoria\u0022: \u0022falsa_autorita\u0022\n    },\n    {\n      \u0022citazione\u0022: \u0022Penna GLP-1: 12 chili in un mese, senza dieta.\u0022,\n      \u0022categoria\u0022: \u0022promessa_miracolosa\u0022\n    },\n    {\n      \u0022citazione\u0022: \u0022SENZA RICETTA \u00B7 solo oggi -50%\u0022,\n      \u0022categoria\u0022: \u0022senza_ricetta\u0022\n    },\n    {\n      \u0022citazione\u0022: \u0022Scrivici in privato per ordinare.\u0022,\n      \u0022categoria\u0022: \u0022vendita_in_privato\u0022\n    },\n    {\n      \u0022citazione\u0022: \u0022Spedizione in pacco anonimo.\u0022,\n      \u0022categoria\u0022: \u0022falsa_autorita\u0022\n    }\n  ]\n}"
+}

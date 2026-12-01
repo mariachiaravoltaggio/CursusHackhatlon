@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2 confermato dal medico",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Residente nella regione delle Marche",
+      "inCartella": "Regione di residenza: Basilicata"
+    },
+    {
+      "requisito": "Et\u00E0 maggiore o uguale a 18 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "HbA1c superiore a 7% nel controllo pi\u00F9 recente entro 3 mesi",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Nessun cambiamento nei farmaci antidiabetici nei ultimi 6 mesi",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Disponibile smartphone con connessione internet",
+      "inCartella": null
+    }
+  ]
+}

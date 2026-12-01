@@ -1,0 +1,12 @@
+{
+  "titolo": "Studio su un farmaco per l\u2019asma moderato-grave",
+  "cosaStudia": "Vogliono capire se il farmaco aiuta a controllare l\u2019asma. Lo stanno testando su persone che gi\u00E0 prendono altri farmaci per l\u2019asma.",
+  "perChi": [
+    "Et\u00E0 da 18 a 75 anni",
+    "Abbiamo l\u2019asma moderato-grave da almeno 12 mesi",
+    "Stanno prendendo i loro farmaci da almeno 6 mesi",
+    "Non hanno altre malattie del polmone",
+    "Non hanno avuto infezioni gravi nei 6 mesi precedenti"
+  ],
+  "cosaComporta": "Verranno visitati in clinica per 12 settimane con iniezioni. Lo spiega il centro al primo colloquio."
+}

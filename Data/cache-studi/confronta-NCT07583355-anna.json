@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diagnosi di diabete di tipo 2 da almeno 3 mesi",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Et\u00E0 compresa tra 25 e 80 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Attivit\u00E0 fisica insufficiente (\u003C 150 min/week di attivit\u00E0 moderata secondo WHO)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Capacit\u00E0 di camminare autonomamente",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Indice di massa corporea tra 18.5 e 40",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Assenza di condizioni cardiache, neurologiche o muscoloscheletriche gravi che contraindicano l\u0027attivit\u00E0 fisica",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

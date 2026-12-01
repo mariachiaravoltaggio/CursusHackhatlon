@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 18 e 65 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Capacit\u00E0 di comprendere il protocollo dello studio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Obesit\u00E0 con BMI tra 30 e 40 kg/m\u00B2",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Affetto da diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Presenza o assenza di infezioni croniche",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Possibilit\u00E0 di match tra i gruppi (in base al sesso, et\u00E0 e terapie)",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    }
+  ]
+}

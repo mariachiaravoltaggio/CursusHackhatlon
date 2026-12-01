@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 maggiore o uguale a 18 anni",
+      "inCartella": "Et\u00E0: 46 anni"
+    },
+    {
+      "requisito": "Diagnosi di asma severo non controllato",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "Terapia con benralizumab in corso o pianificata entro 7 giorni prima o dopo l\u0027ingresso nello studio",
+      "inCartella": "Non ha mai ricevuto un farmaco biologico"
+    },
+    {
+      "requisito": "Fornitura di un modulo di consenso informato firmato",
+      "inCartella": null
+    },
+    {
+      "requisito": "Nessuna terapia con benralizumab nei 12 mesi precedenti all\u0027ingresso e fino a 8 giorni prima dell\u0027ingresso",
+      "inCartella": "Non ha mai ricevuto un farmaco biologico"
+    },
+    {
+      "requisito": "Nessuna partecipazione a studi clinici in corso o pianificata nei 12 mesi precedenti all\u0027ingresso",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

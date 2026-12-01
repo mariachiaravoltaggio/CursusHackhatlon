@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Ha dato il consenso scritto per partecipare",
+      "inCartella": null
+    },
+    {
+      "requisito": "\u00C8 tra i 1 e i 45 anni",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha un familiare con diabete di tipo 1 o un amico con diabete di tipo 1 sintomatico prima dei 45 anni",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha diagnosi precedente di diabete di tipo 1 o altre forme di diabete",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non \u00E8 in grado o non vuole dare il consenso per partecipare",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha precedenti di infarto o ictus; funzione renale normale",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

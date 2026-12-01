@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "In corso di terapia farmacologica",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Non usa insulina",
+      "inCartella": "Non ha mai usato insulina"
+    },
+    {
+      "requisito": "Non ha infarto o ictus",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Funzione renale normale",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non partecipa ad altri studi clinici",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "titolo": "Tirzepatide per il diabete di tipo 2: 891 giorni dall'ok europeo alla Gazzetta",
+  "principioAttivo": "tirzepatide",
+  "gazzetta": "2025-02-22",
+  "nota": "Dall'autorizzazione europea alla Gazzetta Ufficiale sono passati 891 giorni: 656 prima che l'azienda presentasse la domanda di rimborso, 235 per la procedura AIFA. Dopo la Gazzetta, ogni Regione ha scritto il proprio atto: dal più rapido al più lento passano 99 giorni.",
+  "notaRegioni": "Atti trovati per 8 Regioni, di natura diversa (note, decreti, gare, aggiornamenti del prontuario) e quindi non del tutto confrontabili. Provano l'abilitazione amministrativa, non il giorno della prima consegna al paziente. Per le altre Regioni non è stato trovato un atto datato.",
+  "tappe": [
+    { "data": "2022-07-21", "evento": "Parere positivo dell'EMA (CHMP)", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/mounjaro", "fase": "Europa" },
+    { "data": "2022-09-15", "evento": "Autorizzazione della Commissione europea", "fonte": "EMA", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/mounjaro", "fase": "Europa" },
+    { "data": "2024-07-02", "evento": "L'azienda presenta ad AIFA la domanda di rimborso", "fonte": "Gazzetta Ufficiale (premesse)", "url": "https://www.gazzettaufficiale.it/eli/id/2025/02/22/25A01127/sg", "fase": "Azienda farmaceutica" },
+    { "data": "2025-01-29", "evento": "Delibera del consiglio di amministrazione AIFA", "fonte": "Gazzetta Ufficiale (premesse)", "url": "https://www.gazzettaufficiale.it/eli/id/2025/02/22/25A01127/sg", "fase": "AIFA", "access": true },
+    { "data": "2025-02-13", "evento": "Determina AIFA n. 223/2025", "fonte": "Gazzetta Ufficiale", "url": "https://www.gazzettaufficiale.it/eli/id/2025/02/22/25A01127/sg", "fase": "AIFA" },
+    { "data": "2025-02-22", "evento": "Pubblicazione in Gazzetta Ufficiale n. 44", "fonte": "Gazzetta Ufficiale", "url": "https://www.gazzettaufficiale.it/eli/gu/2025/02/22/44/sg/html", "fase": "Gazzetta Ufficiale" },
+    { "data": "2025-04-22", "evento": "Attiva la prescrizione informatizzata nazionale (Nota 100)", "fonte": "AIFA", "url": "https://www.aifa.gov.it/-/attivazione-prescrizione-informatizzata-tramite-sistema-ts-nuovo-principio-attivo-tirzepatide-nota-100", "fase": "AIFA" }
+  ],
+  "regioni": [
+    { "regione": "Lombardia", "atto": "Nota DG Welfare: prescrittori e canale di distribuzione", "tipo": "atto operativo", "data": "2025-02-25", "url": "https://ricnormativasan.servizirl.it/port/api/GetNormativaFile?fileName=20101_Indicazioni+per+MOUNJARO.pdf" },
+    { "regione": "Puglia", "atto": "Nota Sezione Farmaci: parere positivo, distribuzione avviata in attesa del prontuario", "tipo": "atto operativo", "data": "2025-03-10", "url": "https://aress.sanita.puglia.it/documents/20182/391236073/Nota+Protocollo+N.01259962025+del+10032025.pdf/bb6887a4-98e2-4445-b433-ccf01f6cc145" },
+    { "regione": "Veneto", "atto": "Decreto n. 38: centri prescrittori e avvio della gara", "tipo": "atto operativo", "data": "2025-03-17", "url": "https://bur.regione.veneto.it/BurvServices/pubblica/DettaglioDecreto.aspx?id=551874" },
+    { "regione": "Sicilia", "atto": "Decreto n. 67: indizione della gara", "tipo": "gara", "data": "2025-03-31", "url": "https://www.regione.sicilia.it/system/files/2025-05/Avviso%20di%20indizione%20del%2031.03.2025.pdf" },
+    { "regione": "Sicilia", "atto": "Decreto n. 102: aggiudicazione della gara", "tipo": "gara", "data": "2025-04-11", "url": "https://www.regione.sicilia.it/la-regione-informa/avviso-aggiudicazione-11-aprile-2025-ptors-98-moujaro" },
+    { "regione": "Sardegna", "atto": "Determinazione n. 351: aggiornamento dei farmaci prescrivibili", "tipo": "atto operativo", "data": "2025-04-22", "url": "https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/3acd3f66-dcc1-4473-851a-95809e57535f/determinazione-n.-351-del-22.04.2025.pdf" },
+    { "regione": "Lazio", "atto": "Circolare prot. U.0479042: distribuzione per conto e indicazioni per la prescrizione", "tipo": "atto operativo", "data": "2025-04-29", "url": "https://www.regione.lazio.it/cittadini/salute/documentazione-farmaci/7808", "fatti": ["prescrittori", "canale"], "avviso": "Nel Lazio la prima prescrizione è stata a lungo riservata agli specialisti: il medico di famiglia poteva solo rinnovarla. Il TAR del Lazio ha annullato questo limite con la sentenza n. 15974 del 12 ottobre 2026. Non risulta ancora confermato che il sistema regionale sia stato adeguato: chiedi al tuo medico di famiglia.", "urlAvviso": "https://storagehub.homnya.net/cmsimage/2026/10/202615974_01-1.pdf" },
+    { "regione": "Emilia-Romagna", "atto": "Determinazione n. 10308: inserimento nel prontuario regionale", "tipo": "prontuario", "data": "2025-05-29", "url": "https://salute.regione.emilia-romagna.it/ssr/strumenti-e-informazioni/ptr/archivio/atti-regionali-e-documenti-ptr/determina-n-10308-2025-aggiornamento-27-marzo-e-17-aprile-2025-del-prontuario-terapeutico-regionale" },
+    { "regione": "Calabria", "atto": "Decreto n. 244: aggiornamento del prontuario regionale", "tipo": "prontuario", "data": "2025-06-04", "url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DCA-N.-244-DEL-04.06.2025.pdf" }
+  ]
+}

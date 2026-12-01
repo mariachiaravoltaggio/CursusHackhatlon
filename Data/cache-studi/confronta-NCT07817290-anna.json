@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 superiore a 65 anni",
+      "inCartella": null
+    },
+    {
+      "requisito": "Diabete di tipo 2 gi\u00E0 diagnosticato",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "HbA1c \u003C 7,0% con dieta sola o metformina",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Non ha mai usato insulina",
+      "inCartella": "Non ha mai usato insulina"
+    },
+    {
+      "requisito": "Non \u00E8 in cura con farmaci diversi da metformina",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "Non ha storia di bariatric surgery",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

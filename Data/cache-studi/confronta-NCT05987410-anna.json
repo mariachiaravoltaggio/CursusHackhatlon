@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Overweight o obeso (BMI \u2265 27 o \u2265 30 kg/m\u00B2)",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Evento cardiovascolare recente o revascularizzazione coronarica nei ultimi 3 mesi",
+      "inCartella": null
+    },
+    {
+      "requisito": "Inabilit\u00E0 a camminare autonomamente e costantemente",
+      "inCartella": null
+    },
+    {
+      "requisito": "Patologie acute delle articolazioni o della colonna vertebrale che rendono impossibile il movimento",
+      "inCartella": null
+    },
+    {
+      "requisito": "Presenza di demenza confermata da consultazione medica e/o punteggio MOCA \u2264 15.5",
+      "inCartella": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2 diagnosticato da pi\u00F9 di 12 mesi",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Willingness to participate in the study",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    },
+    {
+      "requisito": "Diabete di tipo 2 diagnosticato secondo i criteri ADA",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Et\u00E0 superiore a 30 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Insulina indipendente da almeno 6 mesi dopo la diagnosi",
+      "inCartella": "Non ha mai usato insulina"
+    },
+    {
+      "requisito": "Presenza di qualsiasi islet Ab (antibodi islettrici)",
+      "inCartella": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "Lombardia": {
+    "ufficio": "DIREZIONE GENERALE WELFARE - FARMACEUTICA E DISPOSITIVI MEDICI",
+    "destinatari": "ATS, ASST E FONDAZIONI IRCCS DI DIRITTO PUBBLICO",
+    "farmacie": "FEDERFARMA LOMBARDIA, ASSOFARM LOMBARDIA, FARMACIE UNITE",
+    "acquisti": "ARIA - Agenzia Regionale per l'Innovazione e gli Acquisti SPA",
+    "sistema": "sarà aggiornata la scheda di prescrizione web su PTonline",
+    "firma": "Il Dirigente",
+    "origine": "Dati ricavati dalla nota reale della Regione del 25 febbraio 2025."
+  },
+  "Basilicata": {
+    "ufficio": "DIREZIONE GENERALE PER LA SALUTE E LE POLITICHE DELLA PERSONA - UFFICIO FARMACEUTICO",
+    "destinatari": "ASP DI POTENZA, ASM DI MATERA, AOR SAN CARLO E IRCCS CROB",
+    "farmacie": "FEDERFARMA BASILICATA",
+    "acquisti": "STAZIONE UNICA APPALTANTE DELLA REGIONE BASILICATA",
+    "sistema": "sarà aggiornato il sistema regionale di prescrizione",
+    "firma": "Il Dirigente dell'Ufficio",
+    "origine": "Dati di esempio per la demo, non verificati: la Regione li conferma una volta sola."
+  },
+  "Lazio": {
+    "ufficio": "DIREZIONE REGIONALE SALUTE E INTEGRAZIONE SOCIOSANITARIA - AREA FARMACI E DISPOSITIVI",
+    "destinatari": "ASL, AZIENDE OSPEDALIERE, POLICLINICI UNIVERSITARI E IRCCS",
+    "farmacie": "FEDERFARMA LAZIO, ASSOFARM LAZIO",
+    "acquisti": "DIREZIONE REGIONALE CENTRALE ACQUISTI",
+    "sistema": "sarà aggiornato il sistema regionale di prescrizione",
+    "firma": "Il Dirigente dell'Area",
+    "origine": "Dati di esempio per la demo, non verificati: la Regione li conferma una volta sola."
+  }
+}

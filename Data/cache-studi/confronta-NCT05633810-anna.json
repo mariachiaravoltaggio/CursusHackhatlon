@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 55 e 80 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Diabete di tipo 2 trattato secondo le linee guida nazionali",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Nessun precedente evento clinico legato alla malattia coronarica",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Durata del diabete di 5 anni o pi\u00F9",
+      "inCartella": "Terapia in corso: metformina 1000 mg due volte al giorno, da 5 anni"
+    },
+    {
+      "requisito": "HbA1c \u2265 8.0% nei ultimi 2 anni",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Capacit\u00E0 di dare il consenso informato",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

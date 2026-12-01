@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 18 e 75 anni",
+      "inCartella": "Et\u00E0: 46 anni"
+    },
+    {
+      "requisito": "Diagnosi di asma per almeno 1 anno prima della visita di screening",
+      "inCartella": "Asma diagnosticato nel 2009, classificato come severo dal 2021"
+    },
+    {
+      "requisito": "Terapia stabile con corticosteroide inalatorio ad alte dosi \u002B broncodilatatore a lunga durata, con altri farmaci controller per almeno 12 settimane",
+      "inCartella": "Terapia in corso: corticosteroide inalatorio ad alte dosi pi\u00F9 broncodilatatore a lunga durata, da 4 anni"
+    },
+    {
+      "requisito": "FEV1 pre-broncodilatatore tra il 40% e l\u002780% del valore predetto",
+      "inCartella": null
+    },
+    {
+      "requisito": "ACQ-5 \u2265 1.5",
+      "inCartella": null
+    },
+    {
+      "requisito": "FeNO \u2265 25 ppb",
+      "inCartella": null
+    }
+  ]
+}

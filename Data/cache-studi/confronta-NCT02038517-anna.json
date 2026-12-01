@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "HbA1c non controllato",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Indice di massa corporea elevato",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Pressione alta in cura",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Nessun infarto o ictus",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non partecipa ad altri studi clinici",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

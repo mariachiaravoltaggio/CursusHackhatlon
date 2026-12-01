@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 maggiore o uguale a 18 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Diagnosi di diabete di tipo 2",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Non ha diagnosi di cancro prima del diabete",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha diagnosi di diabete secondario ad altre malattie",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha diagnosi di diabete secondario a farmaci",
+      "inCartella": null
+    },
+    {
+      "requisito": "Non ha diagnosi di diabete dopo un intervento chirurgico",
+      "inCartella": null
+    }
+  ]
+}

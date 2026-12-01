@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 compresa tra 18 e 80 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Diabete di tipo 2 con HbA1c tra 6.5 e 8.0% e trattamento regolare",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Non ha complicazioni diabetiche gravi o altre patologie che limitino la partecipazione",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non ha storia di malattie che causino disabilit\u00E0 funzionale (ASA status 2,3,4)",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Non ha usato insulina",
+      "inCartella": "Non ha mai usato insulina"
+    },
+    {
+      "requisito": "Non ha problemi di compliance o motivazione per il trattamento",
+      "inCartella": "Non partecipa ad altri studi clinici"
+    }
+  ]
+}

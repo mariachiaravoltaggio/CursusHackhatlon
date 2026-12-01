@@ -1,0 +1,14 @@
+[
+  {
+    "dominio": "farmacia-del-corso.example",
+    "nome": "Farmacia del Corso",
+    "comune": "Roma",
+    "codice": "SIM-0001"
+  },
+  {
+    "dominio": "farmacia-sole.example",
+    "nome": "Farmacia Sole",
+    "comune": "Palermo",
+    "codice": "SIM-0002"
+  }
+]

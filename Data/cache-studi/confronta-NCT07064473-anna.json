@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Et\u00E0 minima di 18 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "Ha firmato e datato il consenso informato",
+      "inCartella": null
+    },
+    {
+      "requisito": "\u00C8 donna in grado di usare metodi anticoncezionali altamente efficaci",
+      "inCartella": null
+    },
+    {
+      "requisito": "Ha storia di ipertensione e sta usando trattamento farmacologico attivo",
+      "inCartella": "Pressione alta, in cura con ramipril"
+    },
+    {
+      "requisito": "Ha storia di diabete di tipo 2 e sta usando trattamento farmacologico attivo",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Ha patologia cardiovascolare stabilita e sta usando trattamento farmacologico attivo",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

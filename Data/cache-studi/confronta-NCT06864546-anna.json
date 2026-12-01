@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Diabete di tipo 2 non trattato con insulina",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Inattivit\u00E0 fisica (meno di 150 minuti/week di attivit\u00E0 moderata)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Et\u00E0 compresa tra 40 e 70 anni",
+      "inCartella": "Et\u00E0: 58 anni"
+    },
+    {
+      "requisito": "HbA1c inferiore al 8,5%",
+      "inCartella": "Emoglobina glicata (HbA1c) all\u0027ultimo controllo, un mese fa: 7,8% (obiettivo non raggiunto)"
+    },
+    {
+      "requisito": "Diabete diagnosi meno di 3 anni prima dell\u0027inizio dello studio",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Gravidanza",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    }
+  ]
+}

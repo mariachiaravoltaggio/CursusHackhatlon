@@ -1,0 +1,28 @@
+{
+  "requisiti": [
+    {
+      "requisito": "Capacit\u00E0 e volont\u00E0 di somministrare autonomamente il farmaco di studio (o ricevere un\u0027iniezione da un individuo formato, se cieco o con limitazioni fisiche)",
+      "inCartella": null
+    },
+    {
+      "requisito": "Diagnosi di diabete di tipo 2 (T2DM) secondo la classificazione WHO o standard locali applicabili, con HbA1c \u22656.5% e \u226410% determinato da esame laboratorio al screening, e in cura con terapia orale stabile per almeno 3 mesi prima del screening (se applicabile). Il diabete di tipo 2 pu\u00F2 essere trattato con dieta/esercizio solo o qualsiasi farmaco antidiabetico orale (secondo etichetta locale) tranne gli inibitori di DPP-4 o le terapie basate su GLP-1 RA.",
+      "inCartella": "Diabete di tipo 2 diagnosticato nel 2019"
+    },
+    {
+      "requisito": "Indice di massa corporea (BMI) \u226527.0 kg/m\u00B2",
+      "inCartella": "Indice di massa corporea: 31"
+    },
+    {
+      "requisito": "Storia di almeno 1 sforzo non riuscito di perdita di peso attraverso dieta/esercizio",
+      "inCartella": null
+    },
+    {
+      "requisito": "Storia di tipo 1 diabete, o qualsiasi storia di ketoacidosi o di stato iperosmolarico/coma entro 12 mesi prima del screening",
+      "inCartella": "Nessun infarto o ictus; funzione renale normale"
+    },
+    {
+      "requisito": "Almeno 2 valori confermati di glucosio a digiuno \u003E270 mg/dL (15.0 mmol/L) su 2 giorni non consecutivi durante il screening",
+      "inCartella": null
+    }
+  ]
+}
