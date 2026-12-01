@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursus Verify</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/cursus.css?v=6">
+  <link rel="stylesheet" href="/shell.css">
+</head>
+<body class="app">
+  <a class="pulsante-presentazione" href="/presentazione/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Presentazione</a>
+  <aside class="lato" aria-label="Menu">
+    <a class="logo" href="/access/" aria-label="Cursus">
+      <svg viewBox="54 74 51 51" aria-hidden="true"><g fill="#D85A30">
+        <circle cx="96.1" cy="113.5" r="1.8" opacity=".35"/><circle cx="85.4" cy="120.3" r="2.1" opacity=".45"/>
+        <circle cx="72.8" cy="119.7" r="2.4" opacity=".55"/><circle cx="62.8" cy="112.1" r="2.7" opacity=".65"/>
+        <circle cx="59" cy="100" r="3" opacity=".75"/><circle cx="62.8" cy="87.9" r="3.3" opacity=".85"/>
+        <circle cx="72.8" cy="80.3" r="3.6" opacity=".95"/><circle cx="85.4" cy="79.7" r="3.9"/>
+        <rect x="93.6" y="79.5" width="5" height="14" rx="1.2"/><rect x="89.1" y="84" width="14" height="5" rx="1.2"/>
+      </g></svg>urs<b>us</b>
+    </a>
+
+    <div>
+      <span class="etichetta">Area</span>
+      <div class="ruoli" role="group" aria-label="Scegli l'area">
+        <button type="button" aria-pressed="true" onclick="location.href='/access/?parte=dove'">Paziente e medico</button>
+        <button type="button" aria-pressed="false" onclick="location.href='/access/?parte=percorsi'">Regione</button>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Sezioni per paziente e medico" style="background: none; padding: 0; border-radius: 0">
+      <a href="/access/?parte=dove"><span class="num">1</span>Dov'è la mia cura</a>
+      <a href="/access/?parte=intanto"><span class="num">2</span>Cosa posso fare intanto</a>
+      <a href="/index.html" aria-current="page"><span class="num">3</span>Compro online: è sicuro?</a>
+    </nav>
+
+    <p class="piede">Demo con dati simulati: siti ed elenco delle farmacie sono inventati. L'AI gira su questo computer:
+      testi e immagini non vengono inviati altrove.</p>
+  </aside>
+
+  <main class="contenuto">
+    <header class="testa-pagina">
+      <p class="occhiello">Paziente e medico · Cursus Verify</p>
+      <h1>Prima di comprare un farmaco online, controlla qui.</h1>
+      <p class="acosa"><b>A cosa serve</b>Riconoscere una farmacia online autorizzata oggi richiede tre passaggi a mano, e un logo si copia in un secondo.
+        Qui incolli un link, un annuncio o uno screenshot: i controlli li facciamo noi e ti diciamo se è sicuro, e perché.</p>
+    </header>
+
+    <div class="colonne">
+      <div>
+        <form class="scheda" id="modulo">
+          <label for="testo">Link o testo dell'annuncio</label>
+          <textarea id="testo" style="min-height: 130px" placeholder="Per esempio: farmaci-rapidi-shop.example"></textarea>
+          <div class="riga-invio">
+            <button class="primario con-ai" type="submit" id="invia"><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>Verifica</button>
+            <label class="carica con-ai"><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>Carica immagine
+              <input type="file" id="immagine" accept="image/*">
+            </label>
+          </div>
+
+          <div class="esempi">
+            <p>Prova con un esempio simulato:</p>
+            <button type="button" data-esempio="farmaci-rapidi-shop.example">Sito sospetto</button>
+            <button type="button" data-esempio="farmacia-del-corso.example">Farmacia autorizzata</button>
+            <button type="button" data-esempio="farmacia-sole.example">Sito senza logo</button>
+            <button type="button" data-esempio="La dottoressa Bianchi lo consiglia a tutti i suoi pazienti: penna GLP-1, 12 chili in un mese, approvato dal Ministero. Senza ricetta, prezzo riservato ai primi 50. Scrivici in privato.">Annuncio social</button>
+            <button type="button" class="con-ai" id="esempioImmagine"><svg class="icona-ai" viewBox="0 0 24 24" role="img" aria-label="AI"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>Screenshot di esempio</button>
+          </div>
+        </form>
+
+        <figure class="scheda anteprima" id="anteprima" hidden>
+          <figcaption class="titolo-scheda">Lo screenshot che stai verificando</figcaption>
+          <img id="immagineAnteprima" alt="Anteprima dello screenshot caricato">
+        </figure>
+
+        <div class="scheda">
+          <h2 class="titolo-scheda">Cosa controlliamo</h2>
+          <ul class="passi" style="font-size: 16px">
+            <li><strong>L'elenco.</strong> Il sito è tra le farmacie autorizzate a vendere online?</li>
+            <li><strong>Il logo.</strong> Il clic sul logo comune porta alla scheda di quella farmacia, o di un'altra?</li>
+            <li><strong>La ricetta.</strong> Vende farmaci che online non si possono vendere?</li>
+            <li><strong>I segnali di truffa.</strong> Fretta, promesse miracolose, pagamenti strani, finti medici: li legge anche l'AI.</li>
+          </ul>
+          <p class="nota">Elenco simulato delle farmacie: <a href="/registro/">vedi</a>. Cursus Verify non raccoglie dati personali, non vende nulla
+            e non sostituisce medico e farmacista.</p>
+        </div>
+      </div>
+
+      <div class="fisso">
+        <div class="scheda attesa" id="attesa" role="status" hidden><span id="testoAttesa"></span></div>
+        <section id="risultato" class="scheda" aria-live="polite" style="margin-top: 0" hidden>
+          <div id="semaforo" class="semaforo"><span class="icona" aria-hidden="true"></span><span id="titolo"></span></div>
+          <p class="oggetto" id="oggetto"></p>
+          <ul class="controlli" id="controlli"></ul>
+          <p class="consiglio" id="consiglio"></p>
+          <button class="secondario" id="apriSito" type="button" hidden>Guarda il sito simulato</button>
+          <button class="secondario" id="preparaSegnalazione" type="button" hidden>Prepara la segnalazione ai NAS</button>
+          <div id="bloccoSegnalazione" hidden>
+            <p class="acosa" style="margin-top:16px"><b>A cosa serve</b>I NAS sono i carabinieri che si occupano di salute. Segnalare un sito
+              aiuta a farlo chiudere prima che inganni altre persone. Il testo è già pronto: scaricalo e invialo, non devi scrivere nulla.</p>
+            <pre id="testoSegnalazione"></pre>
+            <button class="secondario" id="scaricaSegnalazione" type="button">Scarica documento</button>
+          </div>
+          <div id="bloccoLetto" hidden>
+            <p class="nota">Testo letto nello screenshot:</p>
+            <pre id="testoLetto"></pre>
+          </div>
+        </section>
+        <div class="vuoto"><strong>Il semaforo</strong>Incolla un link o un annuncio, oppure prova un esempio: qui compare il risultato con i motivi.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const ICONE = { rosso: '✕', giallo: '!', verde: '✓' };
+    const SEGNI = { ok: '✓', attenzione: '!', pericolo: '✕' };
+    const ETICHETTE = { ok: 'A posto', attenzione: 'Attenzione', pericolo: 'Pericolo' };
+    const eLink = t => /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+([/?#]\S*)?$/i.test(t);
+
+    document.querySelectorAll('[data-esempio]').forEach(b =>
+      b.addEventListener('click', () => { $('testo').value = b.dataset.esempio; verifica(); }));
+    $('modulo').addEventListener('submit', e => { e.preventDefault(); verifica(); });
+
+    function attesa(messaggio) {
+      $('testoAttesa').textContent = messaggio ?? '';
+      $('attesa').hidden = !messaggio;
+      $('invia').disabled = !!messaggio;
+      if (messaggio) $('risultato').hidden = true;
+    }
+
+    async function chiedi(url, corpo, messaggio) {
+      attesa(messaggio);
+      try {
+        const risposta = await fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo)
+        });
+        const dati = await risposta.json();
+        if (!risposta.ok) throw new Error(dati.errore ?? '');
+        mostra(dati);
+      } catch (e) {
+        alert(e.message || 'Non riesco a fare la verifica. Riprova tra poco.');
+      } finally {
+        attesa(null);
+      }
+    }
+
+    function verifica() {
+      const testo = $('testo').value.trim();
+      if (!testo) { $('testo').focus(); return; }
+      anteprima(null);
+      // Un link si controlla subito sull'elenco; un annuncio lo legge anche l'AI e serve qualche secondo.
+      chiedi('/api/verifica', { testo }, eLink(testo) ? 'Controllo il sito…' : "L'AI sta leggendo l'annuncio…");
+    }
+
+    // Screenshot: se è grande lo si rimpicciolisce nel browser prima dell'invio, così l'AI locale lo legge più in fretta;
+    // se è già piccolo si invia com'è, così la risposta registrata si ritrova in ogni browser.
+    // Anteprima a sinistra: si vede quale immagine sta leggendo l'AI.
+    let urlAnteprima = null;
+    function anteprima(blob) {
+      if (urlAnteprima) URL.revokeObjectURL(urlAnteprima);
+      urlAnteprima = blob ? URL.createObjectURL(blob) : null;
+      if (urlAnteprima) $('immagineAnteprima').src = urlAnteprima;
+      else $('immagineAnteprima').removeAttribute('src');
+      $('anteprima').hidden = !blob;
+    }
+
+    async function verificaImmagine(blob) {
+      anteprima(blob);
+      const bitmap = await createImageBitmap(blob);
+      const scala = Math.min(1, 1100 / Math.max(bitmap.width, bitmap.height));
+      const tela = document.createElement('canvas');
+      tela.width = Math.round(bitmap.width * scala);
+      tela.height = Math.round(bitmap.height * scala);
+      tela.getContext('2d').drawImage(bitmap, 0, 0, tela.width, tela.height);
+      const originale = scala === 1 && /^image\/(png|jpeg)$/.test(blob.type) && blob.size < 2_000_000;
+      const immagineBase64 = originale
+        ? await new Promise(fatto => { const f = new FileReader(); f.onload = () => fatto(f.result.split(',')[1]); f.readAsDataURL(blob); })
+        : tela.toDataURL('image/jpeg', 0.9).split(',')[1];
+      $('testo').value = '';
+      chiedi('/api/verifica-immagine', { immagineBase64 }, "L'AI sta leggendo lo screenshot…");
+    }
+    $('immagine').addEventListener('change', e => {
+      if (e.target.files[0]) verificaImmagine(e.target.files[0]);
+      e.target.value = '';
+    });
+    $('esempioImmagine').addEventListener('click', async () =>
+      verificaImmagine(await (await fetch('/sim/annuncio-social.png')).blob()));
+
+    function mostra(r) {
+      $('semaforo').className = 'semaforo ' + r.semaforo;
+      $('semaforo').querySelector('.icona').textContent = ICONE[r.semaforo];
+      $('titolo').textContent = r.titolo;
+      $('oggetto').textContent = r.tipo === 'sito' ? 'Sito controllato: ' + r.dominio
+        : r.testoLetto ? 'Screenshot controllato' : 'Annuncio controllato';
+
+      const lista = $('controlli');
+      lista.textContent = '';
+      for (const c of r.controlli) {
+        const li = document.createElement('li');
+        const segno = document.createElement('span');
+        segno.className = 'segno ' + c.esito;
+        segno.textContent = SEGNI[c.esito];
+        segno.setAttribute('role', 'img');
+        segno.setAttribute('aria-label', ETICHETTE[c.esito]);
+        const testo = document.createElement('span');
+        testo.textContent = c.testo;
+        if (c.fonte === 'ai') {
+          const ai = document.createElement('span');
+          ai.className = 'etichetta-ai';
+          ai.textContent = "letto dall'AI";
+          testo.append(' ', ai);
+        }
+        li.append(segno, testo);
+        lista.append(li);
+      }
+
+      $('consiglio').textContent = r.consiglio;
+
+      $('apriSito').hidden = r.tipo !== 'sito';
+      $('apriSito').onclick = () => window.open('/sim/' + encodeURIComponent(r.dominio) + '/', '_blank');
+
+      $('preparaSegnalazione').hidden = !r.segnalazione;
+      $('bloccoSegnalazione').hidden = true;
+      $('testoSegnalazione').textContent = r.segnalazione ?? '';
+
+      $('bloccoLetto').hidden = !r.testoLetto;
+      $('testoLetto').textContent = r.testoLetto ?? '';
+
+      $('risultato').hidden = false;
+    }
+
+    $('preparaSegnalazione').addEventListener('click', () => { $('bloccoSegnalazione').hidden = false; });
+
+    // Un link del tipo /?q=sito.example fa partire subito la verifica.
+    const iniziale = new URLSearchParams(location.search).get('q');
+    if (iniziale) { $('testo').value = iniziale; verifica(); }
+  </script>
+  <script src="/info.js"></script>
+</body>
+</html>
