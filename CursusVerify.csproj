@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Gli zip creati da pubblica.ps1 stanno dentro il progetto: non devono finire nel progetto stesso. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);pubblicazione\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+
+  <!-- Versione pronta da avviare: i dati viaggiano accanto all'eseguibile (non servono durante lo sviluppo). -->
+  <ItemGroup>
+    <Content Remove="Data\**" />
+    <None Include="Data\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+</Project>
