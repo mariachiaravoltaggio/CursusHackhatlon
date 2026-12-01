@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursus · Presentazione</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/cursus.css?v=6">
+  <link rel="stylesheet" href="presentazione.css?v=9">
+</head>
+<body class="presentazione">
+  <header class="barra-pres">
+    <a class="logo" href="/access/" aria-label="Torna a Cursus">
+      <svg viewBox="54 74 51 51" aria-hidden="true"><g fill="#D85A30">
+        <circle cx="96.1" cy="113.5" r="1.8" opacity=".35"/><circle cx="85.4" cy="120.3" r="2.1" opacity=".45"/>
+        <circle cx="72.8" cy="119.7" r="2.4" opacity=".55"/><circle cx="62.8" cy="112.1" r="2.7" opacity=".65"/>
+        <circle cx="59" cy="100" r="3" opacity=".75"/><circle cx="62.8" cy="87.9" r="3.3" opacity=".85"/>
+        <circle cx="72.8" cy="80.3" r="3.6" opacity=".95"/><circle cx="85.4" cy="79.7" r="3.9"/>
+        <rect x="93.6" y="79.5" width="5" height="14" rx="1.2"/><rect x="89.1" y="84" width="14" height="5" rx="1.2"/>
+      </g></svg>urs<b>us</b>
+    </a>
+    <span class="sottotitolo-pres">Accelerare l'accesso alle cure</span>
+    <ol class="pallini" id="pallini" aria-label="Diapositive"></ol>
+    <span class="contatore" id="contatore" aria-live="polite"></span>
+    <a class="esci" id="esci" href="/access/">Esci</a>
+  </header>
+
+  <button type="button" class="freccia indietro" id="indietro" aria-label="Diapositiva precedente">‹</button>
+  <button type="button" class="freccia avanti" id="avanti" aria-label="Diapositiva successiva">›</button>
+
+  <main class="diapositive" id="diapositive">
+
+    <!-- 1 · Titolo -->
+    <section class="diapositiva titolo" data-titolo="Cursus">
+      <div class="logo-grande" aria-hidden="true">
+        <svg viewBox="54 74 51 51"><g fill="#D85A30">
+          <circle cx="96.1" cy="113.5" r="1.8" opacity=".35"/><circle cx="85.4" cy="120.3" r="2.1" opacity=".45"/>
+          <circle cx="72.8" cy="119.7" r="2.4" opacity=".55"/><circle cx="62.8" cy="112.1" r="2.7" opacity=".65"/>
+          <circle cx="59" cy="100" r="3" opacity=".75"/><circle cx="62.8" cy="87.9" r="3.3" opacity=".85"/>
+          <circle cx="72.8" cy="80.3" r="3.6" opacity=".95"/><circle cx="85.4" cy="79.7" r="3.9"/>
+          <rect x="93.6" y="79.5" width="5" height="14" rx="1.2"/><rect x="89.1" y="84" width="14" height="5" rx="1.2"/>
+        </g></svg>
+      </div>
+      <p class="occhiello">Hackathon · accelerare l'accesso alle cure</p>
+      <h1>Ogni giorno conta.</h1>
+      <p class="sotto">Una nuova cura passa di mano in mano: Europa, AIFA, Gazzetta, Regioni, ospedali.
+        Ogni passaggio è un documento. Cursus accorcia il tempo che i documenti passano ad aspettare.</p>
+      <button type="button" class="inizia" data-vai="avanti">Inizia la presentazione</button>
+    </section>
+
+    <!-- 2 · La staffetta -->
+    <section class="diapositiva" data-titolo="Una cura è una staffetta">
+      <h2>Una cura è una staffetta di documenti</h2>
+      <p class="guida">Clicca un passaggio: ogni ente riceve un documento, lo lavora e ne consegna un altro.</p>
+      <ol class="staffetta" id="staffetta"></ol>
+      <div class="dettaglio-staffetta" id="dettaglioStaffetta" aria-live="polite"></div>
+    </section>
+
+    <!-- 3 · 891 giorni -->
+    <section class="diapositiva" data-titolo="Il caso reale: 891 giorni">
+      <h2>Un caso reale: <span class="numero-vivo" data-fino="891">0</span> giorni</h2>
+      <p class="guida">Tirzepatide per il diabete di tipo 2, dall'autorizzazione europea alla Gazzetta Ufficiale. Solo atti pubblici.</p>
+      <div class="barra-tempo" id="barraTempo">
+        <div class="pezzo azienda" style="--giorni: 656"><b>656</b><span>l'azienda presenta la domanda</span></div>
+        <div class="pezzo aifa" style="--giorni: 211"><b>211</b><span>valutazione AIFA</span></div>
+        <div class="pezzo attesa-carte" style="--giorni: 24"><b>24</b><span>decisione già presa, si aspetta la Gazzetta</span></div>
+      </div>
+      <p class="richiamo-tempo"><b>24 giorni</b> · tirzepatide: AIFA decide il 29 gennaio 2025, la Gazzetta esce il 22 febbraio 2025 ▲</p>
+      <div class="tre-carte">
+        <div class="carta"><b>656 giorni</b>prima che l'azienda chieda il rimborso. Non dipende dagli enti pubblici: Cursus non li tocca.</div>
+        <div class="carta"><b>211 giorni</b>di valutazione e negoziazione in AIFA. Sono decisioni, non carte: restano alle persone.</div>
+        <div class="carta evidenza"><b>24 giorni</b>Per la tirzepatide il rimborso è deciso da AIFA il 29 gennaio 2025, ma la Gazzetta esce il 22 febbraio. In quei giorni <em>le Regioni aspettano</em>: senza Gazzetta non partono. È il tempo che Cursus usa per preparare le carte.</div>
+      </div>
+    </section>
+
+    <!-- 4 · Dopo la Gazzetta -->
+    <section class="diapositiva" data-titolo="Dopo la Gazzetta">
+      <h2>Poi, dopo la Gazzetta, ogni Regione riparte da zero</h2>
+      <p class="guida">Primo atto pubblico trovato per ciascuna Regione, in giorni dalla Gazzetta. Tirzepatide, 2025.</p>
+      <div class="corsa" id="corsaRegioni"></div>
+      <div class="tre-carte">
+        <div class="carta"><b>99 giorni</b>tra la Regione più rapida (Lombardia, 3 giorni) e la più lenta tra quelle trovate (Calabria, 102).</div>
+        <div class="carta"><b>13 Regioni</b>senza un atto pubblico datato trovato: per i loro pazienti non si sa da quando.</div>
+        <div class="carta evidenza"><b>3 giorni, ma con errori</b>La nota della Lombardia, scritta in fretta, citava un altro farmaco e un numero di determina sbagliato: rettificata lo stesso giorno.</div>
+      </div>
+    </section>
+
+    <!-- 5 · Le Regioni si parlano? -->
+    <section class="diapositiva" data-titolo="Le Regioni si parlano?">
+      <h2>Le Regioni si parlano, sulle carte?</h2>
+      <div class="due-colonne-pres">
+        <div class="colonna oggi">
+          <p class="etichetta">Oggi</p>
+          <ul class="punti" id="puntiOggi">
+            <li><b>Nessun archivio comune</b>: ogni Regione pubblica sul proprio sito, con strumenti diversi (decreto, determina, delibera, verbale, nota). In 3 Regioni su 12 con un prontuario, gli aggiornamenti non sono pubblicati.</li>
+            <li><b>Un flusso solo verticale</b>: per legge il prontuario si trasmette ad AIFA, non alle altre Regioni.</li>
+            <li><b>Il tavolo AIFA–Regioni</b> (dal 2025) condivide informazioni in anticipo, ma in via riservata e senza un archivio pubblico.</li>
+            <li><b>Il riuso è un'eccezione</b>: in un'indagine su 19 Regioni è emerso un solo caso di consultazione tra due commissioni regionali.</li>
+            <li><b>Tempi fino a 4 volte diversi</b>: in media 165 giorni dal via libera di AIFA al paziente, da 100 a 400 secondo la Regione.</li>
+          </ul>
+        </div>
+        <div class="colonna cursus">
+          <p class="etichetta">Con Cursus</p>
+          <ul class="punti">
+            <li><b>Un registro condiviso degli atti</b>: chi ha fatto cosa, quando, con il link alla fonte.</li>
+            <li><b>Riuso con un clic</b>: la nota della Regione più veloce diventa la bozza delle altre, con i dati dell'ente già compilati.</li>
+            <li><b>Passi già fatti, già spuntati</b>: se la Regione ha già un atto, il pacchetto lo riconosce (esempio: Lazio, tirzepatide).</li>
+            <li><b>Chi è indietro lo vede</b>: per zanidatamab il Lazio non ha ancora un atto, verificato e datato.</li>
+            <li><b>Quello che chiedono gli esperti</b>: un gruppo di lavoro multidisciplinare raccomanda un'informativa alle Regioni subito dopo il consiglio di amministrazione di AIFA. È il pacchetto anticipato di Cursus.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fonti" id="fontiRegioni">Fonti:
+        <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-09-13;158~art10" target="_blank" rel="noopener">art. 10 DL 158/2012</a> ·
+        <a href="https://aifa.gov.it/documents/20142/1134592/Determina-DTS-29-2025_Tavolo_Coord._AIFA-REGIONI.pdf" target="_blank" rel="noopener">Tavolo AIFA–Regioni, determina DTS 29/2025</a> ·
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10949060/" target="_blank" rel="noopener">indagine sui prontuari regionali, GRHTA 2024</a> ·
+        <a href="https://www.lapresse.it/salute/sanita/2026/06/23/farmaci-attese-fino-a-4-volte-piu-lunghe-tra-una-regione-e-laltra/" target="_blank" rel="noopener">Osservatorio Regional Access 2026</a></p>
+    </section>
+
+    <!-- 6 · Oggi / Con Cursus -->
+    <section class="diapositiva" data-titolo="Oggi e con Cursus">
+      <h2>Cosa c'è oggi, cosa aggiunge Cursus</h2>
+      <div class="interruttore" role="group" aria-label="Scegli il confronto">
+        <button type="button" data-modo="oggi" aria-pressed="true">Oggi</button>
+        <button type="button" data-modo="cursus" aria-pressed="false">Con Cursus</button>
+      </div>
+      <ul class="confronto" id="confronto"></ul>
+    </section>
+
+    <!-- 7 · Il giorno zero, simulato -->
+    <section class="diapositiva" data-titolo="Il giorno zero">
+      <h2>Il giorno della Gazzetta, in una Regione</h2>
+      <p class="guida">Le stesse carte, due modi di arrivarci. Il Lazio, nel caso reale, ha firmato il suo atto dopo 66 giorni.</p>
+      <div class="corsie" id="corsie">
+        <div class="corsia" data-corsia="oggi">
+          <span class="nome-corsia">Oggi</span>
+          <div class="pista-corsia"><span class="segnale"></span></div>
+          <span class="giorni-corsia"><b>0</b> giorni</span>
+        </div>
+        <div class="corsia" data-corsia="cursus">
+          <span class="nome-corsia">Con Cursus</span>
+          <div class="pista-corsia"><span class="segnale"></span></div>
+          <span class="giorni-corsia"><b>0</b> giorni</span>
+        </div>
+      </div>
+      <ol class="passi-corsia" id="passiCorsia"></ol>
+      <button type="button" class="secondario-pres" id="riparti">Rivedi la simulazione</button>
+      <p class="fonti">Simulazione: il tempo con Cursus è quello reale della Regione più veloce (3 giorni). Commissioni, prezzo e firma restano alle persone.</p>
+    </section>
+
+    <!-- 8 · Prova la demo -->
+    <section class="diapositiva" data-titolo="Prova la demo">
+      <h2>Prova la demo</h2>
+      <p class="guida">Quattro cure reali, quattro momenti diversi. Ogni scheda apre l'app nel punto giusto.</p>
+      <div class="griglia-demo">
+        <a class="demo" href="/access/?parte=pacchetto&amp;cura=depemokimab"><span class="gettone-pres arancio">Prima della Gazzetta</span><b>depemokimab · asma severo</b><span>AIFA ha deciso il 18 novembre: il pacchetto anticipato è già pronto, e Cursus controlla da solo l'avviso in Gazzetta.</span></a>
+        <a class="demo" href="/access/?parte=panoramica&amp;cura=zanidatamab"><span class="gettone-pres verde">In Gazzetta</span><b>zanidatamab · vie biliari</b><span>Rimborsato dal 19 novembre. Il Lazio non ha ancora un atto: la Regione vede i giorni che passano.</span></a>
+        <a class="demo" href="/access/?parte=panoramica&amp;cura=tirzepatide"><span class="gettone-pres verde">Caso concluso</span><b>tirzepatide · diabete</b><span>Gli atti di 8 Regioni a confronto, e quanto si sarebbe recuperato con le carte pronte.</span></a>
+        <a class="demo" href="/access/?paziente=luca"><span class="gettone-pres blu">Lato paziente</span><b>Luca, asma severo</b><span>Dov'è la mia cura, cosa ha pubblicato la mia Regione, quali studi clinici sono aperti vicino a me.</span></a>
+        <a class="demo" href="/access/?paziente=anna&amp;parte=intanto&amp;malattia=diabete-tipo-2"><span class="gettone-pres blu con-stelle">Studi clinici</span><b>Anna, diabete</b><span>Gli studi aperti in Italia, spiegati in parole semplici e confrontati con la cartella.</span></a>
+        <a class="demo" href="/?q=farmaci-rapidi-shop.example"><span class="gettone-pres rosso">Cursus Verify</span><b>Un sito sospetto</b><span>Penne GLP-1 senza ricetta: il semaforo rosso e la segnalazione già pronta.</span></a>
+      </div>
+    </section>
+
+    <!-- 9 · Mentre si aspetta -->
+    <section class="diapositiva" data-titolo="Mentre si aspetta">
+      <h2>Mentre si aspetta, qualcuno compra online</h2>
+      <div class="due-colonne-pres">
+        <div>
+          <p class="testo-grande">Nei mesi di attesa le persone cercano la cura da sole. Per i farmaci più richiesti, come le penne GLP-1,
+            girano siti e annunci che vendono senza ricetta.</p>
+          <p class="testo-grande">Per questo <b>Cursus Verify</b> fa parte dello stesso progetto: accorciare l'attesa e, intanto, proteggerla.</p>
+          <ul class="punti">
+            <li>Un link si controlla sull'elenco delle farmacie autorizzate, sul logo e sul testo.</li>
+            <li>Un annuncio o uno screenshot lo legge l'AI, che deve citare parole davvero presenti.</li>
+            <li>Il rosso nasce solo da fatti verificabili, e la segnalazione è già scritta.</li>
+          </ul>
+        </div>
+        <div class="semafori" id="semafori" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 10 · AI con le regole -->
+    <section class="diapositiva" data-titolo="AI, con le regole">
+      <h2>L'AI lavora, le persone decidono</h2>
+      <div class="griglia-punti">
+        <div class="punto"><span class="icona-pres">✦</span><b>AI sul computer</b><span>Il modello gira in locale con Ollama: nessun testo esce verso servizi esterni.</span></div>
+        <div class="punto"><span class="icona-pres">§</span><b>Le regole vincono</b><span>Classe di rimborso e regime di fornitura si leggono con regole fisse: l'AI non li può sbagliare.</span></div>
+        <div class="punto"><span class="icona-pres">✓</span><b>Ogni dato ha una fonte</b><span>Tappe, determine e atti regionali hanno il link all'atto pubblico; i dati letti si confrontano con il testo.</span></div>
+        <div class="punto"><span class="icona-pres">[ ]</span><b>Le decisioni restano vuote</b><span>Nella nota, ciò che spetta alla Regione resta tra parentesi quadre: centri, canale, firma.</span></div>
+        <div class="punto"><span class="icona-pres">⌕</span><b>Cerca da sola</b><span>Ogni giorno Cursus legge la Gazzetta e riconosce l'avviso AIFA della cura che la Regione sta aspettando.</span></div>
+        <div class="punto"><span class="icona-pres">↺</span><b>Demo riproducibile</b><span>Le risposte dell'AI degli esempi sono state generate con il modello reale e registrate.</span></div>
+      </div>
+    </section>
+
+    <!-- 11 · La visione -->
+    <section class="diapositiva" data-titolo="La visione">
+      <h2>Se ogni ente accorcia i suoi tempi documentali, tutti arrivano prima</h2>
+      <p class="guida">Sposta il cursore: in ogni passaggio si toglie una parte del tempo in cui la decisione è già presa e si aspettano le carte.</p>
+      <p class="legenda-visione"><span><i class="q fisso"></i>Decisione: resta com'è</span><span><i class="q carte"></i>Carte: si accorcia</span>
+        <span><span class="ambito oggi-cursus">Cursus, oggi</span>lo fa l'app</span><span><span class="ambito ipotesi">Visione</span>lo stesso metodo, adottato dall'ente</span></p>
+      <label class="cursore">
+        <span>Tempo documentale tolto: <b id="percentuale">0%</b></span>
+        <input type="range" id="riduzione" min="0" max="90" step="5" value="0">
+      </label>
+      <ol class="visione" id="visione"></ol>
+      <p class="totale-visione" id="totaleVisione"></p>
+      <p class="fonti">Stima illustrativa sui tempi reali del caso tirzepatide. Restano fissi l'attesa della domanda dell'azienda e la valutazione di AIFA.
+        Per AIFA e Gazzetta è un'ipotesi: non si sa quanta parte di quei giorni sia scrittura e quanta controlli e firme.</p>
+    </section>
+
+    <!-- 12 · Prossimi passi -->
+    <section class="diapositiva" data-titolo="Prossimi passi">
+      <h2>Prossimi passi</h2>
+      <ol class="passi-finali">
+        <li><b>Un pilota con una Regione</b><span>Misurare i giorni recuperati davvero, cura per cura, dall'avviso in Gazzetta al primo paziente.</span></li>
+        <li><b>Il registro comune degli atti regionali</b><span>Una sede condivisa, per esempio in Conferenza delle Regioni, dove ogni atto entra con data, link e passi coperti.</span></li>
+        <li><b>Dati AIFA leggibili dai programmi</b><span>Determine ed esiti del consiglio di amministrazione in un formato aperto: niente più ricerca a mano.</span></li>
+        <li><b>Dalla bozza al documento</b><span>Scaricare scheda e nota nei formati degli uffici, pronte per la firma digitale.</span></li>
+      </ol>
+      <p class="chiusura">Cursus non accorcia le decisioni. Accorcia l'attesa delle carte.</p>
+    </section>
+  </main>
+
+  <script src="presentazione.js?v=6"></script>
+</body>
+</html>
